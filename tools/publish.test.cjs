@@ -35,7 +35,8 @@ const publicPaths = [
   'index.html',
   '404.html',
   'CNAME',
-  'assets/kyro-icon.png'
+  'assets/kyro-icon.png',
+  'assets/community.js'
 ];
 for (const file of publicPaths) expect(shouldPublish(file), 'public path allowed: ' + file);
 
@@ -67,6 +68,7 @@ expect(outDir.endsWith('docs'), 'the published mirror lives in docs/');
 expect(fs.existsSync(path.join(outDir, 'index.html')), 'index.html is published');
 expect(result.files.includes('404.html'), '404.html is published');
 expect(result.files.includes('assets/kyro-icon.png'), 'the brand icon is published');
+expect(result.files.includes('assets/community.js'), 'the community meter script is published');
 const publishedPages = result.files.filter((file) => file.endsWith('.html'));
 expect(publishedPages.every((file) => file === 'index.html' || file === '404.html'), 'only the shutdown notice is published');
 expect(!fs.existsSync(path.join(outDir, 'incoming')), 'the vault pages are not published');

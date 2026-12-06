@@ -54,7 +54,10 @@ const PUBLIC_DIRS = [
    EasyKyro extension zip stay in the repository for the app build, but they
    are not part of the public shutdown page. */
 const PUBLIC_ASSETS = [
-  'kyro-icon.png'
+  'kyro-icon.png',
+  // The community meter on the notice page. A separate file because the
+  // published CSP (script-src 'self') blocks inline script.
+  'community.js'
 ];
 
 /* Backend and tooling names, blocked even if they appear inside a public dir. */
