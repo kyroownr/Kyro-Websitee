@@ -6,46 +6,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Page not found — Kyro is closed</title>
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#08090d" />
+  <meta name="theme-color" content="#090a0d" />
   <link rel="icon" type="image/png" href="/assets/kyro-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" media="all" />
   <style>
-    :root { color-scheme: dark; }
+    :root {
+      color-scheme: dark;
+      --bg: #090a0d;
+      --line: rgba(255, 255, 255, 0.09);
+      --white: #f5f5f7;
+      --silver: #c7c8cc;
+      --muted: #9a9ca5;
+      --dim: #7a7c87;
+      --discord: #5865f2;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 40px 22px;
-      background: #08090d;
-      color: #9c9ca6;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding: 48px 22px;
+      background:
+        radial-gradient(620px 340px at 50% -10%, rgba(255, 255, 255, 0.07), transparent 72%),
+        var(--bg);
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 15px;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
       text-align: center;
     }
-    h1 { color: #f2f2f4; font-size: 1.35rem; margin: 0 0 12px; letter-spacing: -0.01em; }
-    p { margin: 0 0 22px; font-size: 0.95rem; }
-    a {
-      display: inline-block;
-      margin: 0 4px;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-size: 0.9rem;
+    main { max-width: 460px; }
+    .mark {
+      display: block;
+      margin: 0 auto 22px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .eyebrow {
+      margin: 0 0 12px;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a2a8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    p { margin: 0 0 24px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 8px 20px;
+      border-radius: 980px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      font-size: 0.84rem;
       font-weight: 600;
       text-decoration: none;
-      color: #f2f2f4;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.04);
     }
-    a.primary { background: #5865f2; border-color: #5865f2; color: #fff; }
+    .btn-discord {
+      border-color: rgba(88, 101, 242, 0.4);
+      background: rgba(88, 101, 242, 0.12);
+      color: #fff;
+    }
+    .btn-discord:hover {
+      background: var(--discord);
+      border-color: var(--discord);
+      box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
+    }
+    .btn:hover { border-color: rgba(255, 255, 255, 0.2); }
   </style>
 </head>
 <body>
-  <div>
+  <main>
+    <img class="mark" src="/assets/kyro-icon.png" alt="Kyro" width="48" height="48" />
+    <p class="eyebrow">404 · this page is gone</p>
     <h1>This page is gone.</h1>
     <p>The Kyro website has closed. The vault is moving into the Kyro app.</p>
-    <a href="/">What happened</a>
-    <a class="primary" href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">Join the Discord</a>
-  </div>
+    <div class="actions">
+      <a class="btn" href="/">What happened</a>
+      <a class="btn btn-discord" href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+    </div>
+  </main>
 </body>
 </html>

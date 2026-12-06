@@ -7,159 +7,385 @@
   <title>Kyro has rendered its final frame</title>
   <meta name="description" content="The Kyro website is closed. The Kyro Vault is moving into the Kyro app — join the Discord for the release." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#08090d" />
+  <meta name="theme-color" content="#090a0d" />
   <link rel="icon" type="image/png" href="/assets/kyro-icon.png" />
   <link rel="canonical" href="https://kyro.new.tg/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="all" />
+
   <style>
+    /* Kyro theme: obsidian surface, frosted glass panels, silver wordmark type,
+       mono eyebrows and pill buttons — the same language as the old vault. */
     :root {
       color-scheme: dark;
-      --bg: #08090d;
-      --panel: rgba(255, 255, 255, 0.03);
+      --bg: #090a0d;
+      --card: #181b22;
       --line: rgba(255, 255, 255, 0.09);
-      --ink: #f2f2f4;
-      --muted: #9c9ca6;
+      --line-hover: rgba(255, 255, 255, 0.20);
+      --white: #f5f5f7;
+      --silver: #c7c8cc;
+      --metal: linear-gradient(180deg, #ffffff 0%, #a1a2a8 100%);
+      --muted: #9a9ca5;
+      --dim: #7a7c87;
       --discord: #5865f2;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --glass: blur(24px) saturate(180%);
     }
 
     * { box-sizing: border-box; }
 
-    html, body { height: 100%; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 48px 22px;
+      min-height: 100vh;
       background:
-        radial-gradient(900px 420px at 50% -10%, rgba(88, 101, 242, 0.13), transparent 70%),
+        radial-gradient(760px 420px at 50% -12%, rgba(255, 255, 255, 0.07), transparent 72%),
+        radial-gradient(620px 380px at 88% 8%, rgba(88, 101, 242, 0.10), transparent 70%),
         var(--bg);
-      color: var(--ink);
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.65;
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
 
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    .mono { font-family: var(--mono); }
+    ::selection { background: rgba(255, 255, 255, 0.18); }
+    :focus-visible { outline: 2px solid var(--white); outline-offset: 2px; border-radius: 6px; }
+
+    /* ------------------------------- nav --------------------------------- */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(9, 10, 13, 0.78);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 clamp(16px, 4vw, 30px);
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .nav-logo { display: inline-flex; align-items: center; gap: 9px; }
+
+    .nav-logo-mark {
+      flex-shrink: 0;
+      display: block;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: var(--bg);
+    }
+
+    .nav-logo-text {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .nav-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 980px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.04);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+
+    .tag-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #30d158;
+      box-shadow: 0 0 8px rgba(48, 209, 88, 0.6);
+    }
+
+    /* ------------------------------- shell -------------------------------- */
     main {
-      width: 100%;
-      max-width: 620px;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: clamp(46px, 9vh, 92px) clamp(18px, 5vw, 28px) 64px;
       text-align: center;
     }
 
     .mark {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: inline-block;
-      margin-bottom: 26px;
-      opacity: 0.95;
+      display: block;
+      margin: 0 auto 26px;
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+      animation: rise 0.6s var(--ease) both;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dim);
+      animation: rise 0.6s 0.05s var(--ease) both;
     }
 
     h1 {
-      margin: 0 0 22px;
-      font-size: clamp(1.65rem, 4.4vw, 2.15rem);
-      line-height: 1.25;
-      letter-spacing: -0.02em;
+      margin: 0 auto;
+      max-width: 24ch;
+      font-size: clamp(1.9rem, 6vw, 3.05rem);
       font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.045em;
+      padding-bottom: 0.06em;
+      background: var(--metal);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rise 0.6s 0.1s var(--ease) both;
     }
 
-    p {
-      margin: 0 0 20px;
+    .lede {
+      margin: 20px auto 0;
+      max-width: 56ch;
+      color: #b9bbc4;
       font-size: 1rem;
-      color: var(--muted);
+      line-height: 1.7;
+      letter-spacing: -0.01em;
+      animation: rise 0.6s 0.15s var(--ease) both;
     }
 
+    .lede + .lede { margin-top: 16px; }
+
+    /* ------------------------- app card (glass) --------------------------- */
     .app-card {
-      margin: 30px 0 24px;
-      padding: 22px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: var(--panel);
+      position: relative;
+      margin: 38px 0 0;
+      padding: 26px clamp(18px, 4vw, 28px);
       text-align: left;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(22, 24, 30, 0.72);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      animation: rise 0.6s 0.2s var(--ease) both;
+    }
+
+    /* hairline highlight along the top edge, like the vault cards */
+    .app-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      border-radius: 20px 20px 0 0;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
     }
 
     .app-label {
-      display: block;
-      margin-bottom: 8px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 10px;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #a7b0ff;
+      color: var(--silver);
     }
 
-    .app-card p {
+    .app-title {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+
+    .app-body {
       margin: 0;
+      max-width: 52ch;
+      color: var(--muted);
       font-size: 0.94rem;
+      line-height: 1.65;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 20px;
     }
 
+    /* ------------------------------ buttons ------------------------------- */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       min-height: 42px;
-      padding: 0 18px;
-      border-radius: 9px;
-      border: 1px solid transparent;
-      font: inherit;
-      font-size: 0.92rem;
+      padding: 8px 20px;
+      border-radius: 980px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 0.84rem;
       font-weight: 600;
-      text-decoration: none;
+      letter-spacing: -0.01em;
+      transition: all 0.2s var(--ease);
     }
 
     .btn-soon {
+      color: var(--silver);
       border-color: var(--line);
-      background: rgba(255, 255, 255, 0.04);
-      color: var(--muted);
-      cursor: not-allowed;
+      background: rgba(255, 255, 255, 0.03);
     }
 
+    .btn-soon[disabled] { opacity: 0.45; cursor: not-allowed; }
+
     .btn-discord {
-      background: var(--discord);
+      border-color: rgba(88, 101, 242, 0.4);
+      background: rgba(88, 101, 242, 0.12);
       color: #fff;
     }
 
-    .btn-discord:hover { background: #4752c4; }
-
-    .fine {
-      margin: 0;
-      font-size: 0.8rem;
-      color: #6f6f78;
+    .btn-discord:hover {
+      background: var(--discord);
+      border-color: var(--discord);
+      box-shadow: 0 4px 16px rgba(88, 101, 242, 0.35);
+      transform: translateY(-1px);
     }
 
-    @media (max-width: 420px) {
+    .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* ------------------------------- foot --------------------------------- */
+    .foot {
+      margin: 26px 0 0;
+      color: var(--dim);
+      font-size: 0.78rem;
+      line-height: 1.7;
+      animation: rise 0.6s 0.25s var(--ease) both;
+    }
+
+    .foot a {
+      color: var(--silver);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .foot a:hover { color: var(--white); border-bottom-color: var(--white); }
+
+    .signature {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 44px 0 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #5c5e68;
+    }
+
+    .signature img {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      opacity: 0.55;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+
+    @media (max-width: 460px) {
+      .nav-tag { display: none; }
       .actions .btn { width: 100%; }
+      .app-card { text-align: left; }
     }
   </style>
 </head>
 <body>
+
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="nav-logo" href="/" aria-label="Kyro — home">
+        <img class="nav-logo-mark" src="/assets/kyro-icon.png" alt="" width="26" height="26" />
+        <span class="nav-logo-text">Kyro</span>
+      </a>
+      <nav class="nav-right" aria-label="Site">
+        <span class="nav-tag mono"><span class="tag-dot" aria-hidden="true"></span>Site closed</span>
+        <a class="btn btn-discord" href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.9A17.4 17.4 0 0 0 15.9 3.5l-.3.5a16 16 0 0 0-7.1 0l-.3-.5c-1.6.3-3.1.8-4.4 1.5C.6 9.1-.2 12.7.1 16.2 1.7 17.5 3.7 18.4 5.8 19l1-1.6-1.9-.8.5-.4c3.8 1.7 8 1.7 11.9 0l.5.4-1.9.8 1 1.6c2.1-.6 4.1-1.5 5.7-2.9.4-4-.8-7.5-3.3-11.2ZM8.5 14c-.9 0-1.7-.9-1.7-1.9s.7-1.9 1.7-1.9c.9 0 1.7.9 1.7 1.9s-.8 1.9-1.7 1.9Zm7 0c-.9 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9c1 0 1.7.9 1.7 1.9s-.7 1.9-1.7 1.9Z"/></svg>
+          Discord
+        </a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <img class="mark" src="/assets/kyro-icon.png" alt="Kyro" width="46" height="46" />
+    <img class="mark" src="/assets/kyro-icon.png" alt="Kyro" width="58" height="58" />
+
+    <p class="eyebrow mono">A note from the Kyro team</p>
 
     <h1>Kyro has rendered its final frame.</h1>
 
-    <p>Between life and everything behind the scenes, we can no longer keep this site to the standard we set for it. Rather than leave a neglected library online, we are closing the website here.</p>
+    <p class="lede">Between life and everything behind the scenes, we can no longer keep this site to the standard we set for it. Rather than leave a neglected library online, we are closing the website here.</p>
 
-    <p>Thank you for every download, every preview and every message. It has been a blast.</p>
+    <p class="lede">Thank you for every download, every preview and every message. It has been a blast.</p>
 
-    <section class="app-card">
-      <span class="app-label">The Kyro Vault is now an app</span>
-      <p>The vault, its download links and the install guides are moving from this website into the Kyro app. The download opens soon — we will post it in the Discord the moment it is ready.</p>
+    <section class="app-card" aria-labelledby="appTitle">
+      <p class="app-label"><span class="tag-dot" aria-hidden="true"></span>The Kyro Vault is now an app</p>
+      <h2 class="app-title" id="appTitle">Same vault. New home.</h2>
+      <p class="app-body">The vault, its download links and the install guides are moving from this website into the Kyro app. The download opens soon — we will post it in the Discord the moment it is ready.</p>
       <div class="actions">
         <button type="button" class="btn btn-soon" disabled>Kyro app — coming soon</button>
-        <a class="btn btn-discord" href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">Join the Discord</a>
+        <a class="btn btn-discord" href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.9A17.4 17.4 0 0 0 15.9 3.5l-.3.5a16 16 0 0 0-7.1 0l-.3-.5c-1.6.3-3.1.8-4.4 1.5C.6 9.1-.2 12.7.1 16.2 1.7 17.5 3.7 18.4 5.8 19l1-1.6-1.9-.8.5-.4c3.8 1.7 8 1.7 11.9 0l.5.4-1.9.8 1 1.6c2.1-.6 4.1-1.5 5.7-2.9.4-4-.8-7.5-3.3-11.2ZM8.5 14c-.9 0-1.7-.9-1.7-1.9s.7-1.9 1.7-1.9c.9 0 1.7.9 1.7 1.9s-.8 1.9-1.7 1.9Zm7 0c-.9 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9c1 0 1.7.9 1.7 1.9s-.7 1.9-1.7 1.9Z"/></svg>
+          Join the Discord
+        </a>
       </div>
     </section>
 
-    <p class="fine">Links to the old vault pages no longer work. The Discord server is the only place for updates and the app release.</p>
+    <p class="foot">Links to the old vault pages no longer work. The <a href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">Discord server</a> is the only place for updates and the app release.</p>
+
+    <p class="signature mono">
+      <img src="/assets/kyro-icon.png" alt="" width="16" height="16" />
+      Kyro · created by editors, for editors
+    </p>
   </main>
 </body>
 </html>
