@@ -38,30 +38,23 @@ const bundleHashes = {};
    cannot execute script). frame-ancestors is omitted — meta CSP cannot set it. */
   const CSP_META = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://kyro-auth.kyro-ownr.workers.dev https://discord.com; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'">`;
 
-/* Everything a browser legitimately needs. dashboard.html is the staff bot UI
-   served by bot_dashboard.js on localhost — it has no business on the public
-   site, where its API calls could only 404. */
+/* The site is now a single shutdown notice: the vault pages are gone from the
+   repository, so the public surface is the homepage, its 404 and the brand
+   assets it references. dashboard.html is the staff bot UI served by
+   bot_dashboard.js on localhost — it has no business on the public site. */
 const PUBLIC_FILES = [
   'index.html',
   '404.html',
-  'CNAME',
-  'robots.txt'
+  'CNAME'
 ];
 const PUBLIC_DIRS = [
-  'about',
-  'apply',
-  'contribute',
-  'easykyro',
-  'guide',
-  'incoming',
-  'policy',
-  'product',
-  'courses',
-  'macos',
-  'windows',
-  'css',
-  'js',
   'assets'
+];
+/* Only the brand mark the notice page uses. The vault previews and the
+   EasyKyro extension zip stay in the repository for the app build, but they
+   are not part of the public shutdown page. */
+const PUBLIC_ASSETS = [
+  'kyro-icon.png'
 ];
 
 /* Backend and tooling names, blocked even if they appear inside a public dir. */
@@ -91,6 +84,7 @@ function shouldPublish(relative) {
   const parts = clean.split('/');
   if (parts.some(refused)) return false;
   if (parts.length === 1) return PUBLIC_FILES.includes(parts[0]);
+  if (parts[0] === 'assets') return parts.length === 2 && PUBLIC_ASSETS.includes(parts[1]);
   return PUBLIC_DIRS.includes(parts[0]);
 }
 
@@ -159,7 +153,11 @@ function build() {
     if (fs.existsSync(path.join(root, file)) && shouldPublish(file)) files.push(file);
   }
   for (const dir of PUBLIC_DIRS) {
-    if (fs.existsSync(path.join(root, dir)) && shouldPublish(dir + '/index.html')) walk(dir, files);
+    if (!fs.existsSync(path.join(root, dir))) continue;
+    // assets/ has no index.html: probe an allow-listed file instead, otherwise
+    // the whole directory is skipped and the notice page loses its logo.
+    const probe = dir === 'assets' ? 'assets/' + PUBLIC_ASSETS[0] : dir + '/index.html';
+    if (shouldPublish(probe)) walk(dir, files);
   }
 
   let bytes = 0;

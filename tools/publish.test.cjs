@@ -35,19 +35,45 @@ const publicPaths = [
   'index.html',
   '404.html',
   'CNAME',
-  'js/app.js',
-  'css/style.css',
-  'assets/kyro-icon.png',
-  'about/index.html'
+  'assets/kyro-icon.png'
 ];
 for (const file of publicPaths) expect(shouldPublish(file), 'public path allowed: ' + file);
+
+// The vault pages were taken down: none of them may be publishable again by
+// accident, even if a working copy reappears in the repository.
+const retiredPaths = [
+  'about/index.html',
+  'incoming/index.html',
+  'product/index.html',
+  'guide/index.html',
+  'courses/index.html',
+  'easykyro/index.html',
+  'apply/index.html',
+  'contribute/index.html',
+  'policy/index.html',
+  'windows/index.html',
+  'macos/index.html',
+  'js/app.js',
+  'css/style.css',
+  'assets/easykyro-extension.zip',
+  'assets/cosmic.webp'
+];
+for (const file of retiredPaths) expect(!shouldPublish(file), 'retired path refused: ' + file);
 
 expect(!shouldPublish('../secrets.txt'), 'parent-directory escape refused');
 
 const result = build();
 expect(outDir.endsWith('docs'), 'the published mirror lives in docs/');
 expect(fs.existsSync(path.join(outDir, 'index.html')), 'index.html is published');
-expect(result.files.includes('js/app.js'), 'js/app.js is published');
+expect(result.files.includes('404.html'), '404.html is published');
+expect(result.files.includes('assets/kyro-icon.png'), 'the brand icon is published');
+const publishedPages = result.files.filter((file) => file.endsWith('.html'));
+expect(publishedPages.every((file) => file === 'index.html' || file === '404.html'), 'only the shutdown notice is published');
+expect(!fs.existsSync(path.join(outDir, 'incoming')), 'the vault pages are not published');
+expect(!fs.existsSync(path.join(outDir, 'js')), 'the site bundle is not published');
+expect(!fs.existsSync(path.join(outDir, 'css')), 'the old stylesheet is not published');
+expect(!fs.existsSync(path.join(outDir, 'assets', 'easykyro-extension.zip')), 'the extension download is not published');
+expect(!fs.existsSync(path.join(outDir, 'assets', 'cosmic.webp')), 'vault preview art is not published');
 expect(!fs.existsSync(path.join(outDir, 'worker.js')), 'worker.js is not published');
 expect(!fs.existsSync(path.join(outDir, 'bot_dashboard.js')), 'bot_dashboard.js is not published');
 expect(!fs.existsSync(path.join(outDir, 'package.json')), 'package.json is not published');
