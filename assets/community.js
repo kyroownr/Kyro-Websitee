@@ -18,23 +18,16 @@
 
   var goal = MILESTONES.filter(function (m) { return MEMBERS < m; })[0] ||
     MILESTONES[MILESTONES.length - 1];
-  var next = MILESTONES[MILESTONES.indexOf(goal) + 1];
   var pct = Math.min(100, (MEMBERS / goal) * 100);
 
   var count = document.getElementById('memberCount');
   var now = document.getElementById('barNow');
-  var pctLabel = document.getElementById('barPct');
-  var nextLabel = document.getElementById('barNext');
+  var goalLabel = document.getElementById('barGoal');
   var track = bar.parentElement;
 
   if (count) count.textContent = MEMBERS.toLocaleString();
-  if (now) now.textContent = MEMBERS.toLocaleString() + ' / ' + goal.toLocaleString();
-  if (pctLabel) pctLabel.textContent = Math.round(pct) + '% of the way';
-  if (nextLabel) {
-    nextLabel.textContent = next
-      ? 'Next milestone \u00b7 ' + next.toLocaleString()
-      : 'Top milestone reached';
-  }
+  if (now) now.textContent = MEMBERS.toLocaleString();
+  if (goalLabel) goalLabel.textContent = goal.toLocaleString();
 
   track.setAttribute('aria-valuemax', String(goal));
   track.setAttribute('aria-valuenow', String(MEMBERS));
