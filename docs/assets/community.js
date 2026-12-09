@@ -13,7 +13,7 @@
 
   var INVITE_CODE = 'N3KJBSWrkR';
   var INVITE_URL = 'https://discord.com/api/v9/invites/' + INVITE_CODE + '?with_counts=true';
-  var FALLBACK_MEMBERS = 131;
+  var FALLBACK_MEMBERS = 132;
   var MILESTONES = [1000, 5000, 10000];
 
   var bar = document.getElementById('memberBar');
