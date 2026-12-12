@@ -44,6 +44,7 @@ const bundleHashes = {};
    bot_dashboard.js on localhost — it has no business on the public site. */
 const PUBLIC_FILES = [
   'index.html',
+  'download.html',
   '404.html',
   'CNAME'
 ];
