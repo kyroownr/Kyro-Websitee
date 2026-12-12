@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get the Kyro app</title>
+  <meta name="description" content="Download Kyro for Windows or Android. The vault, every download link and every install guide, free for verified Kyro Discord members." />
+  <meta name="theme-color" content="#090a0d" />
+  <link rel="icon" type="image/png" href="/assets/kyro-icon.png" />
+  <link rel="canonical" href="https://kyro.new.tg/download" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="all" />
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0d;
+      --line: rgba(255, 255, 255, 0.09);
+      --white: #f5f5f7;
+      --silver: #c7c8cc;
+      --muted: #9a9ca5;
+      --dim: #7a7c87;
+      --discord: #5865f2;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --glass: blur(24px) saturate(180%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(760px 420px at 50% -12%, rgba(255, 255, 255, 0.07), transparent 72%),
+        radial-gradient(620px 380px at 88% 8%, rgba(88, 101, 242, 0.10), transparent 70%),
+        var(--bg);
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--mono); }
+
+    .wrap { width: min(720px, 100% - 40px); margin: 0 auto; padding: 34px 0 60px; }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 42px;
+    }
+    .nav-logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -0.01em; }
+    .nav-logo img { width: 26px; height: 26px; border-radius: 7px; }
+    .nav-back { font-size: 0.78rem; color: var(--muted); }
+    .nav-back:hover { color: var(--white); }
+
+    .mark { width: 58px; height: 58px; border-radius: 15px; display: block; margin-bottom: 18px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver);
+      margin: 0 0 10px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #30d158; box-shadow: 0 0 10px #30d158; }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a2a8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .lede { margin: 0; color: var(--muted); font-size: 0.98rem; max-width: 56ch; }
+
+    .card {
+      margin: 30px 0 0;
+      padding: 24px clamp(18px, 4vw, 26px);
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(22, 24, 30, 0.72);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 22px; border-radius: 980px;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05);
+      font-size: 0.86rem; font-weight: 600; letter-spacing: -0.01em;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn-primary {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: linear-gradient(180deg, #ffffff, #d4d6db);
+      color: #0a0b0d;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(255, 255, 255, 0.16); }
+    .btn-alt { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.07); }
+    .btn-alt:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.34); transform: translateY(-1px); }
+    .btn-discord { border-color: rgba(88, 101, 242, 0.4); background: rgba(88, 101, 242, 0.12); }
+    .btn-discord:hover { background: var(--discord); border-color: var(--discord); transform: translateY(-1px); }
+
+    .meta { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; }
+
+    h2 { font-size: 0.95rem; letter-spacing: -0.01em; margin: 0 0 12px; }
+    .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; color: var(--muted); font-size: 0.9rem; }
+    .steps li::before {
+      counter-increment: step; content: counter(step);
+      display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid var(--line); color: var(--silver);
+      font-family: var(--mono); font-size: 0.7rem;
+    }
+    .steps b { color: var(--white); font-weight: 600; }
+
+    .note { margin: 18px 0 0; color: var(--dim); font-size: 0.78rem; }
+    .foot { margin: 34px 0 0; text-align: center; color: var(--dim); font-size: 0.72rem; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <a class="nav-logo" href="/"><img src="/assets/kyro-icon.png" alt="" width="26" height="26" />Kyro</a>
+      <a class="nav-back" href="/">← Back to kyro.new.tg</a>
+    </nav>
+
+    <img class="mark" src="/assets/kyro-icon.png" alt="Kyro" width="58" height="58" />
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Version 1.2.16 · free for members</p>
+    <h1>Get the Kyro app.</h1>
+    <p class="lede">The vault, every download link and every install guide, in one app. Windows 10 or newer, or Android 8 or newer. The app updates itself, so you install it once.</p>
+
+    <section class="card">
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-Setup.exe" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for Windows <span class="meta">exe · 94 MB</span>
+        </a>
+        <a class="btn btn-alt" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-Android.apk" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for Android <span class="meta">apk · 16 MB</span>
+        </a>
+      </div>
+      <p class="note">On Windows, run the setup file. On Android, open the file and allow installs from your browser.</p>
+    </section>
+
+    <section class="card">
+      <h2>How to get access</h2>
+      <ol class="steps">
+        <li><span>Join the <a href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer"><b>Kyro Discord</b></a>.</span></li>
+        <li><span>Verify in <b>#verify</b> so the server knows you are a member.</span></li>
+        <li><span>Install the app, then press <b>Continue with Discord</b>.</span></li>
+        <li><span>The vault opens. No password, and nothing is stored on a server.</span></li>
+      </ol>
+      <p class="note">Not a member yet? Join the Discord and verify first. The app checks your membership when you sign in.</p>
+    </section>
+
+    <p class="foot">Kyro · created by editors, for editors</p>
+  </main>
+</body>
+</html>
