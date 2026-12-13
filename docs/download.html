@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Get the Kyro app</title>
-  <meta name="description" content="Download Kyro for Windows or Android. The vault, every download link and every install guide, free for verified Kyro Discord members." />
+  <meta name="description" content="Download Kyro for Windows, macOS or Android, with a step-by-step macOS install guide. The vault, every download link and every install guide, free for verified Kyro Discord members." />
   <meta name="theme-color" content="#090a0d" />
   <link rel="icon" type="image/png" href="/assets/kyro-icon.png" />
   <link rel="canonical" href="https://kyro.new.tg/download" />
@@ -127,6 +127,26 @@
 
     .note { margin: 18px 0 0; color: var(--dim); font-size: 0.78rem; }
     .foot { margin: 34px 0 0; text-align: center; color: var(--dim); font-size: 0.72rem; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    /* Mac install guide */
+    .plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.88rem; }
+    .plain li { position: relative; padding-left: 18px; }
+    .plain li::before {
+      content: ""; position: absolute; left: 4px; top: 0.62em;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--dim);
+    }
+    .plain b { color: var(--white); font-weight: 600; }
+
+    .split { display: grid; gap: 24px; margin-top: 22px; }
+    @media (min-width: 640px) { .split { grid-template-columns: 1fr 1fr; gap: 28px; } }
+
+    .term {
+      margin: 0; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: rgba(0, 0, 0, 0.45);
+      font-family: var(--mono); font-size: 0.76rem; color: #d8dae0;
+      overflow-x: auto; white-space: pre; -webkit-user-select: all; user-select: all;
+    }
+    .term code { font-family: inherit; }
   </style>
 </head>
 <body>
@@ -160,7 +180,63 @@
           Download for macOS (Intel) <span class="meta">zip · Intel · 111 MB</span>
         </a>
       </div>
-      <p class="note">On Windows, run the setup file. On Android, open the file and allow installs from your browser. On macOS, unzip the file and drag Kyro.app into Applications — the first time you open it, right-click the app and choose <b>Open</b> (Kyro is not notarized yet, so macOS warns about it once).</p>
+      <p class="note"><b>Windows:</b> run the setup file, choose <b>More info → Run anyway</b> if Windows warns about the publisher. <b>Android:</b> open the file and allow installs from your browser. <b>Mac:</b> follow the steps below — macOS hides the allow button, so right-clicking is not enough on modern versions.</p>
+    </section>
+
+    <section class="card" id="mac">
+      <h2>Installing on a Mac</h2>
+      <p class="note" style="margin:0 0 16px">This is the part that catches most people. Kyro is not signed with an Apple Developer certificate yet, so macOS blocks the first launch and does not always offer an obvious button. Use the steps for your macOS version.</p>
+
+      <p class="meta" style="margin:0 0 10px">Step 1 · Pick the right file</p>
+      <ul class="plain">
+        <li><b>Apple silicon</b> (M1, M2, M3, M4) → <b>Kyro-mac-arm64.zip</b></li>
+        <li><b>Intel</b> Mac → <b>Kyro-mac-x64.zip</b></li>
+      </ul>
+      <p class="note" style="margin:8px 0 22px">Not sure which you have? Apple menu  → <b>About This Mac</b>. If the Chip line says Apple M1/M2/M3/M4, use the arm64 file.</p>
+
+      <p class="meta" style="margin:0 0 10px">Step 2 · Put it in Applications</p>
+      <ul class="plain">
+        <li>Double-click the downloaded <b>.zip</b> — macOS unpacks a <b>Kyro</b> app next to it.</li>
+        <li>Drag <b>Kyro</b> into your <b>Applications</b> folder.</li>
+        <li>Do <b>not</b> run it from Downloads or from inside the zip preview; macOS blocks it there and remembers the decision.</li>
+      </ul>
+
+      <div class="split">
+        <div>
+          <p class="meta" style="margin:0 0 10px">Step 3 · macOS 15 Sequoia and later</p>
+          <ol class="steps">
+            <li><span>Double-click <b>Kyro</b> in Applications. A warning appears — click <b>Done</b>, not <b>Move to Bin</b>.</span></li>
+            <li><span>Open <b>System Settings</b> → <b>Privacy &amp; Security</b>.</span></li>
+            <li><span>Scroll <b>down</b> to the <b>Security</b> section. An <b>Open Anyway</b> button sits there for a few minutes after the blocked launch.</span></li>
+            <li><span>Click <b>Open Anyway</b>, then enter your Mac password or use Touch ID.</span></li>
+            <li><span>Open Kyro again and confirm <b>Open</b>. It launches normally from then on.</span></li>
+          </ol>
+          <p class="note"><b>No "Open Anyway" button?</b> It only appears right after a blocked launch, and only if you launched Kyro from Applications. Open Kyro once more, then go straight back to that screen. Still nothing? Use the Terminal fix below.</p>
+        </div>
+        <div>
+          <p class="meta" style="margin:0 0 10px">Step 3 · macOS 14 Sonoma and earlier</p>
+          <ol class="steps">
+            <li><span>Right-click (or Control-click) <b>Kyro</b> in Applications and choose <b>Open</b>.</span></li>
+            <li><span>Click <b>Open</b> in the warning. Right-clicking once is what makes the Open button appear.</span></li>
+            <li><span>If it still refuses, use <b>System Settings</b> → <b>Privacy &amp; Security</b> → <b>Open Anyway</b>.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="meta" style="margin:24px 0 10px">If macOS says “Kyro is damaged and can’t be opened”</p>
+      <p class="note" style="margin:0 0 10px">That message means the download was blocked because Kyro has no Apple signature — the file is fine. Clear the flag once, then open the app normally:</p>
+      <pre class="term"><code>xattr -dr com.apple.quarantine /Applications/Kyro.app</code></pre>
+      <p class="note" style="margin:10px 0 0">To run that: press <b>⌘ Space</b>, type <b>Terminal</b>, press Return, paste the line, press Return. No output means it worked.</p>
+
+      <p class="meta" style="margin:24px 0 10px">Still not opening?</p>
+      <ul class="plain">
+        <li><b>It bounces once and quits.</b> You probably unzipped the Intel file on Apple silicon, or the reverse. Download the other one.</li>
+        <li><b>“Kyro.app is not supported on this type of Mac.”</b> Same cause — wrong architecture, get the other file.</li>
+        <li><b>Nothing happens at all.</b> Confirm you dragged it into <b>Applications</b> and are opening it from there, not from Downloads.</li>
+        <li><b>It opens to a blank window.</b> Quit it (⌘Q), open it again. Kyro needs a normal internet connection to sign you in.</li>
+      </ul>
+
+      <p class="note" style="margin:18px 0 0">macOS 11 Big Sur or newer is required. Every step above is a one-time thing — after the first successful launch the app opens normally, and later updates install themselves.</p>
     </section>
 
     <section class="card">
