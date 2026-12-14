@@ -1,0 +1,201 @@
+# Sign the macOS zips on a real Mac.
+#
+# The Mac app is assembled on Windows (scripts/build-mac.py in the Kyro repo),
+# which can stream the framework symlinks into a zip but cannot run Apple's
+# codesign. An unsigned bundle is not "just a warning" on Apple silicon: the
+# main executable's seal no longer matches the Info.plist we write, so macOS
+# refuses to launch it at all ("damaged"). This workflow closes that gap.
+#
+# Two modes, decided by the secrets that are present:
+#
+#   no APPLE_CERT_P12   ad-hoc signature. The app launches on any Mac after the
+#                       usual "Open Anyway" step, and nothing else. This is the
+#                       default and costs nothing.
+#   APPLE_CERT_P12      Developer ID signature + notarisation + stapling, so a
+#     + APPLE_ID        downloaded copy opens with no warning at all. Needs the
+#     + APPLE_TEAM_ID   $99/year Apple Developer Programme certificate.
+#     + APPLE_APP_PASSWORD
+#
+# Runs on every published app release, and can be dispatched by hand for a
+# release that went out before this workflow existed.
+name: Sign macOS build
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to sign (e.g. app-v1.3.0)"
+        required: true
+        type: string
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mac-sign-${{ github.event.release.tag_name || inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    # Only app releases carry the zips; the site releases do not.
+    if: startsWith(github.event.release.tag_name || inputs.tag, 'app-v')
+    runs-on: macos-14
+    timeout-minutes: 40
+    env:
+      TAG: ${{ github.event.release.tag_name || inputs.tag }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      CERT_P12: ${{ secrets.APPLE_CERT_P12 }}
+      CERT_PASSWORD: ${{ secrets.APPLE_CERT_PASSWORD }}
+      APPLE_ID: ${{ secrets.APPLE_ID }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      APPLE_APP_PASSWORD: ${{ secrets.APPLE_APP_PASSWORD }}
+
+    steps:
+      - name: Download the published Mac zips
+        run: |
+          set -euo pipefail
+          mkdir -p in out
+          # A release is published the moment it is created, and its assets are
+          # still uploading for a few seconds after that, so wait for both
+          # architectures instead of grabbing a half-uploaded pair.
+          for attempt in $(seq 1 30); do
+            rm -rf in; mkdir -p in
+            gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir in --pattern 'Kyro-mac-*.zip' || true
+            if [ -f in/Kyro-mac-arm64.zip ] && [ -f in/Kyro-mac-x64.zip ]; then
+              break
+            fi
+            echo "assets not complete yet (attempt $attempt), waiting…"
+            sleep 10
+          done
+          [ -f in/Kyro-mac-arm64.zip ] || { echo "::error::Kyro-mac-arm64.zip never appeared"; exit 1; }
+          [ -f in/Kyro-mac-x64.zip ] || { echo "::error::Kyro-mac-x64.zip never appeared"; exit 1; }
+          ls -lh in
+
+      - name: Import the Developer ID certificate (only if configured)
+        id: cert
+        if: env.CERT_P12 != ''
+        run: |
+          set -euo pipefail
+          echo "$CERT_P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security create-keychain -p actions build.keychain
+          security default-keychain -s build.keychain
+          security unlock-keychain -p actions build.keychain
+          security import "$RUNNER_TEMP/cert.p12" -k build.keychain -P "$CERT_PASSWORD" \
+            -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k actions build.keychain > /dev/null
+          rm -f "$RUNNER_TEMP/cert.p12"
+          IDENTITY=$(security find-identity -v -p codesigning build.keychain \
+            | sed -n 's/.*"\(Developer ID Application[^"]*\)".*/\1/p' | head -1)
+          if [ -z "$IDENTITY" ]; then
+            security find-identity -v -p codesigning build.keychain
+            echo "::error::The imported certificate is not a Developer ID Application identity."
+            exit 1
+          fi
+          echo "identity=$IDENTITY" >> "$GITHUB_OUTPUT"
+          echo "Signing with: $IDENTITY"
+
+      - name: Sign, verify and re-zip each architecture
+        run: |
+          set -euo pipefail
+          IDENTITY="${{ steps.cert.outputs.identity }}"
+          {
+            echo "## macOS signature"
+            echo
+            echo "| build | mode | identifier | signature | first-launch result |"
+            echo "| --- | --- | --- | --- | --- |"
+          } > "$RUNNER_TEMP/report.md"
+
+          for zip in in/Kyro-mac-*.zip; do
+            name=$(basename "$zip")
+            work="$RUNNER_TEMP/work-${name%.zip}"
+            rm -rf "$work"; mkdir -p "$work"
+
+            # ditto, not unzip: it keeps the framework symlinks and modes that
+            # the bundle needs to load its framework at all.
+            ditto -x -k "$zip" "$work"
+            APP=$(find "$work" -maxdepth 1 -name '*.app' | head -1)
+            [ -n "$APP" ] || { echo "::error::no .app inside $name"; exit 1; }
+            echo "== $name -> $(basename "$APP")"
+
+            if [ -n "$IDENTITY" ]; then
+              MODE="Developer ID + notarised"
+              codesign --force --deep --timestamp --options runtime \
+                --sign "$IDENTITY" "$APP"
+            else
+              MODE="ad-hoc"
+              # Nested code first, then the app: --deep does the same walk, but
+              # naming it keeps the intent obvious.
+              codesign --force --deep --sign - "$APP"
+            fi
+
+            # Apple's own verifier. This is the check that matters: it is the
+            # same one macOS runs before it launches the app.
+            codesign --verify --deep --strict --verbose=2 "$APP"
+            codesign -dv --verbose=4 "$APP" 2>&1 | sed -n 's/^/    /p'
+            ID=$(codesign -dv --verbose=4 "$APP" 2>&1 | sed -n 's/^Identifier=//p')
+            CDHASH=$(codesign -dv --verbose=4 "$APP" 2>&1 | sed -n 's/^CDHash=//p')
+            # A Mac build is the separate edition, not the Windows app: if the
+            # identifier says otherwise, the wrong bundle was uploaded.
+            [ "$ID" = "tg.kyro.vault.mac" ] || {
+              echo "::error::$name carries identifier '$ID', expected tg.kyro.vault.mac"
+              exit 1
+            }
+
+            # A local build is never quarantined, so the gatekeeper answer here
+            # is what a *downloaded* copy would face. Ad-hoc is expected to be
+            # rejected: it still opens, via Open Anyway.
+            set +e
+            SPCTL=$(spctl --assess --type execute --verbose=4 "$APP" 2>&1 | tail -2 | tr '\n' ' ')
+            set -e
+            echo "    spctl: $SPCTL"
+
+            if [ -n "$IDENTITY" ]; then
+              ditto -c -k --sequesterRsrc --keepParent "$APP" "$RUNNER_TEMP/submit.zip"
+              xcrun notarytool submit "$RUNNER_TEMP/submit.zip" \
+                --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" \
+                --password "$APPLE_APP_PASSWORD" --wait
+              xcrun stapler staple "$APP"
+              xcrun stapler validate "$APP"
+              VERDICT="opens with no warning"
+            else
+              VERDICT="needs Open Anyway once"
+            fi
+
+            # Ship what was verified, and keep the exact file name the download
+            # page links to: releases/latest/download/Kyro-mac-arm64.zip
+            rm -f "out/$name"
+            ditto -c -k --sequesterRsrc --keepParent "$APP" "out/$name"
+
+            # Prove the round trip: the zip is what people get, so the seal has
+            # to survive being packed and unpacked.
+            re="$RUNNER_TEMP/re-${name%.zip}"
+            rm -rf "$re"; mkdir -p "$re"
+            ditto -x -k "out/$name" "$re"
+            REAPP=$(find "$re" -maxdepth 1 -name '*.app' | head -1)
+            codesign --verify --deep --strict --verbose=2 "$REAPP"
+            [ -f "$REAPP/Contents/_CodeSignature/CodeResources" ] \
+              || { echo "::error::$name has no resource seal after packing"; exit 1; }
+
+            echo "  ok: $(du -h "out/$name" | cut -f1)  $name  $CDHASH"
+            echo "| \`$name\` | $MODE | \`$ID\` | \`$CDHASH\` | $VERDICT |" >> "$RUNNER_TEMP/report.md"
+          done
+
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+          ls -lh out
+
+      - name: Replace the release assets
+        run: |
+          set -euo pipefail
+          # Same names, so every existing link keeps working.
+          gh release upload "$TAG" out/Kyro-mac-*.zip --repo "$GITHUB_REPOSITORY" --clobber
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets \
+            --jq '.assets[] | select(.name | startswith("Kyro-mac")) | "\(.name) \(.size) bytes"'
+
+      - name: Keep the signed zips as a workflow artifact too
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-signed-${{ github.event.release.tag_name || inputs.tag }}
+          path: out/Kyro-mac-*.zip
+          retention-days: 14
