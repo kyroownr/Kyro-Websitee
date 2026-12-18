@@ -1,22 +1,324 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://kyro-auth.kyro-ownr.workers.dev https://discord.com; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download the Kyro app</title>
+  <title>Kyro â€” the website is taken down, use the app</title>
+  <meta name="description" content="The Kyro website is taken down. Only the Kyro app works now. Download it for Windows, Android or macOS and follow the step-by-step install help." />
   <meta name="robots" content="noindex" />
-  <meta http-equiv="refresh" content="0; url=/#download" />
-  <link rel="canonical" href="https://kyro.new.tg/#download" />
+  <meta name="theme-color" content="#090a0d" />
+  <link rel="icon" type="image/png" href="/assets/kyro-icon.png" />
+  <link rel="canonical" href="https://kyro.new.tg/download" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="all" />
+
   <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #090a0d; color: #f5f5f7; font-family: system-ui, -apple-system, sans-serif; }
-    main { text-align: center; padding: 24px; }
-    a { color: #c7c8cc; }
+    :root {
+      color-scheme: dark;
+      --bg: #090a0d;
+      --line: rgba(255, 255, 255, 0.09);
+      --white: #f5f5f7;
+      --silver: #c7c8cc;
+      --muted: #9a9ca5;
+      --dim: #7a7c87;
+      --discord: #5865f2;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --glass: blur(24px) saturate(180%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(760px 420px at 50% -12%, rgba(255, 255, 255, 0.07), transparent 72%),
+        radial-gradient(620px 380px at 88% 8%, rgba(88, 101, 242, 0.10), transparent 70%),
+        var(--bg);
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--mono); }
+
+    .wrap { width: min(720px, 100% - 40px); margin: 0 auto; padding: 34px 0 60px; }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 42px;
+    }
+    .nav-logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -0.01em; }
+    .nav-logo img { width: 26px; height: 26px; border-radius: 7px; }
+    .nav-link { font-size: 0.78rem; color: var(--muted); }
+    .nav-link:hover { color: var(--white); }
+
+    .mark { width: 58px; height: 58px; border-radius: 15px; display: block; margin-bottom: 18px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver);
+      margin: 0 0 10px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #ff453a; box-shadow: 0 0 10px #ff453a; }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a2a8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .lede { margin: 0; color: var(--muted); font-size: 0.98rem; max-width: 58ch; }
+    .lede b { color: var(--white); font-weight: 600; }
+
+    .card {
+      margin: 30px 0 0;
+      padding: 24px clamp(18px, 4vw, 26px);
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(22, 24, 30, 0.72);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      scroll-margin-top: 20px;
+    }
+
+    .notice {
+      border-color: rgba(255, 69, 58, 0.35);
+      background: linear-gradient(180deg, rgba(255, 69, 58, 0.10), rgba(22, 24, 30, 0.72));
+    }
+    .notice p { margin: 0; color: var(--silver); font-size: 0.92rem; }
+    .notice b { color: var(--white); }
+
+    .card-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver);
+      margin: 0 0 12px;
+    }
+    .card-label .dot { background: #30d158; box-shadow: 0 0 10px #30d158; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 22px; border-radius: 980px;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05);
+      font-size: 0.86rem; font-weight: 600; letter-spacing: -0.01em;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn-primary {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: linear-gradient(180deg, #ffffff, #d4d6db);
+      color: #0a0b0d;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(255, 255, 255, 0.16); }
+    .btn-alt { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.07); }
+    .btn-alt:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.34); transform: translateY(-1px); }
+    .btn-discord { border-color: rgba(88, 101, 242, 0.4); background: rgba(88, 101, 242, 0.12); }
+    .btn-discord:hover { background: var(--discord); border-color: var(--discord); transform: translateY(-1px); }
+
+    .meta { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; }
+
+    h2 { font-size: 0.95rem; letter-spacing: -0.01em; margin: 0 0 12px; }
+    h3 { font-size: 0.86rem; letter-spacing: -0.01em; margin: 22px 0 10px; color: var(--white); }
+    .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; color: var(--muted); font-size: 0.9rem; }
+    .steps li::before {
+      counter-increment: step; content: counter(step);
+      display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid var(--line); color: var(--silver);
+      font-family: var(--mono); font-size: 0.7rem;
+    }
+    .steps b { color: var(--white); font-weight: 600; }
+    .steps a { color: var(--silver); text-decoration: underline; text-underline-offset: 3px; }
+
+    .note { margin: 18px 0 0; color: var(--dim); font-size: 0.78rem; }
+    .note b { color: var(--silver); font-weight: 600; }
+    .foot { margin: 34px 0 0; text-align: center; color: var(--dim); font-size: 0.72rem; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.88rem; }
+    .plain li { position: relative; padding-left: 18px; }
+    .plain li::before {
+      content: ""; position: absolute; left: 4px; top: 0.62em;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--dim);
+    }
+    .plain b { color: var(--white); font-weight: 600; }
+    .plain a { color: var(--silver); text-decoration: underline; text-underline-offset: 3px; }
+
+    .split { display: grid; gap: 24px; margin-top: 22px; }
+    @media (min-width: 640px) { .split { grid-template-columns: 1fr 1fr; gap: 28px; } }
+
+    .term {
+      margin: 0; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: rgba(0, 0, 0, 0.45);
+      font-family: var(--mono); font-size: 0.76rem; color: #d8dae0;
+      overflow-x: auto; white-space: pre; -webkit-user-select: all; user-select: all;
+    }
+    .term code { font-family: inherit; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 980px;
+      border: 1px solid var(--line); color: var(--muted);
+      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pill:hover { color: var(--white); border-color: rgba(255, 255, 255, 0.28); }
   </style>
 </head>
 <body>
-  <main>
-    <p>The Kyro website is taken down — only the app works now.</p>
-    <p><a href="/#download">Continue to the Kyro app downloads</a></p>
+  <main class="wrap">
+    <nav class="nav">
+      <a class="nav-logo" href="/"><img src="/assets/kyro-icon.png" alt="" width="26" height="26" />Kyro</a>
+      <a class="nav-back nav-link" href="#download">Download the app â†“</a>
+    </nav>
+
+    <img class="mark" src="/assets/kyro-icon.png" alt="Kyro" width="58" height="58" />
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Website taken down</p>
+    <h1>The Kyro website is taken down.</h1>
+    <p class="lede">This website no longer works. <b>Only the Kyro app is functional now</b> â€” download the app, open it and use everything from there. Nothing else on this site is available.</p>
+
+    <section class="card notice" aria-label="Notice">
+      <p><b>Use the app instead.</b> The vault, every download link and every install guide now live inside the Kyro app. Pick your platform below, install it once, and the app keeps itself updated.</p>
+    </section>
+
+    <section class="card" id="download" aria-labelledby="downloadTitle">
+      <p class="card-label"><span class="dot" aria-hidden="true"></span>Download Â· Version <span id="appVer">latest</span></p>
+      <h2 id="downloadTitle">Get the Kyro app.</h2>
+      <div class="actions">
+        <a class="btn btn-primary" data-asset="Kyro-Setup.exe" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-Setup.exe" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for Windows <span class="meta">exe</span>
+        </a>
+        <a class="btn btn-alt" data-asset="Kyro-Android.apk" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-Android.apk" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for Android <span class="meta">apk</span>
+        </a>
+        <a class="btn btn-alt" data-asset="Kyro-mac-arm64.zip" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-mac-arm64.zip" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for macOS <span class="meta">Apple silicon</span>
+        </a>
+        <a class="btn btn-alt" data-asset="Kyro-mac-x64.zip" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-mac-x64.zip" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for macOS (Intel) <span class="meta">Intel</span>
+        </a>
+      </div>
+      <p class="note">Windows 10 or newer Â· macOS 11 Big Sur or newer Â· Android 8 or newer. The app updates itself, so you only install it once.</p>
+      <div class="pills" aria-label="Jump to install help">
+        <a class="pill" href="#windows">Windows steps</a>
+        <a class="pill" href="#android">Android steps</a>
+        <a class="pill" href="#mac">Mac steps</a>
+        <a class="pill" href="#access">Getting access</a>
+      </div>
+    </section>
+
+    <section class="card" id="windows" aria-labelledby="winTitle">
+      <h2 id="winTitle">Installing on Windows</h2>
+      <ol class="steps">
+        <li><span>Press <b>Download for Windows</b> above. The file is called <b>Kyro-Setup.exe</b>.</span></li>
+        <li><span>Open the downloaded file â€” usually in your <b>Downloads</b> folder.</span></li>
+        <li><span>If Windows shows a blue <b>â€œWindows protected your PCâ€</b> box, click <b>More info</b>, then <b>Run anyway</b>.</span></li>
+        <li><span>Follow the installer and open <b>Kyro</b> from the Start menu or desktop shortcut.</span></li>
+        <li><span>Press <b>Continue with Discord</b> and sign in â€” the app opens the vault for you.</span></li>
+      </ol>
+      <p class="note"><b>SmartScreen took the file away?</b> Open Windows Security â†’ <b>Protection history</b>, find the blocked item and choose <b>Actions â†’ Allow on device</b>, then run the setup again.</p>
+    </section>
+
+    <section class="card" id="android" aria-labelledby="androidTitle">
+      <h2 id="androidTitle">Installing on Android</h2>
+      <ol class="steps">
+        <li><span>Press <b>Download for Android</b> above. The file is called <b>Kyro-Android.apk</b>.</span></li>
+        <li><span>Open the downloaded file from the notification bar or <b>Files â†’ Downloads</b>.</span></li>
+        <li><span>When Android asks, allow <b>Install unknown apps</b> for your browser or the Files app, then go back and tap <b>Install</b>.</span></li>
+        <li><span>If <b>Play Protect</b> warns about an unknown app, tap <b>More details â†’ Install anyway</b>.</span></li>
+        <li><span>Open <b>Kyro</b>, press <b>Continue with Discord</b> and sign in.</span></li>
+      </ol>
+      <p class="note"><b>No install button?</b> Tap the three-dot menu in the browser and choose <b>Open in Downloads</b>, then tap the APK again. On newer Android you may need to enable <b>Install unknown apps</b> for the app you are opening the file from (Settings â†’ Apps â†’ Special app access â†’ Install unknown apps). Android 8 or newer is required.</p>
+    </section>
+
+    <section class="card" id="mac" aria-labelledby="macTitle">
+      <h2 id="macTitle">Installing on a Mac</h2>
+      <p class="note" style="margin:0 0 16px">This is the part that catches most people. Kyro is not signed with an Apple Developer certificate yet, so macOS blocks the first launch and does not always offer an obvious button. Use the steps for your macOS version.</p>
+
+      <p class="meta" style="margin:0 0 10px">Step 1 Â· Pick the right file</p>
+      <ul class="plain">
+        <li><b>Apple silicon</b> (M1, M2, M3, M4) â†’ <b>Kyro-mac-arm64.zip</b></li>
+        <li><b>Intel</b> Mac â†’ <b>Kyro-mac-x64.zip</b></li>
+      </ul>
+      <p class="note" style="margin:8px 0 22px">Not sure which you have? Open the Apple menu in the top-left corner â†’ <b>About This Mac</b>. If the Chip line says Apple M1/M2/M3/M4, use the arm64 file.</p>
+
+      <p class="meta" style="margin:0 0 10px">Step 2 Â· Put it in Applications</p>
+      <ul class="plain">
+        <li>Double-click the downloaded <b>.zip</b> â€” macOS unpacks a <b>Kyro</b> app next to it.</li>
+        <li>Drag <b>Kyro</b> into your <b>Applications</b> folder.</li>
+        <li>Do <b>not</b> run it from Downloads or from inside the zip preview; macOS blocks it there and remembers the decision.</li>
+      </ul>
+
+      <div class="split">
+        <div>
+          <p class="meta" style="margin:0 0 10px">Step 3 Â· macOS 15 Sequoia and later</p>
+          <ol class="steps">
+            <li><span>Double-click <b>Kyro</b> in Applications. A warning appears â€” click <b>Done</b>, not <b>Move to Bin</b>.</span></li>
+            <li><span>Open <b>System Settings</b> â†’ <b>Privacy &amp; Security</b>.</span></li>
+            <li><span>Scroll <b>down</b> to the <b>Security</b> section. An <b>Open Anyway</b> button sits there for a few minutes after the blocked launch.</span></li>
+            <li><span>Click <b>Open Anyway</b>, then enter your Mac password or use Touch ID.</span></li>
+            <li><span>Open Kyro again and confirm <b>Open</b>. It launches normally from then on.</span></li>
+          </ol>
+          <p class="note"><b>No â€œOpen Anywayâ€ button?</b> It only appears right after a blocked launch, and only if you launched Kyro from Applications. Open Kyro once more, then go straight back to that screen. Still nothing? Use the Terminal fix below.</p>
+        </div>
+        <div>
+          <p class="meta" style="margin:0 0 10px">Step 3 Â· macOS 14 Sonoma and earlier</p>
+          <ol class="steps">
+            <li><span>Right-click (or Control-click) <b>Kyro</b> in Applications and choose <b>Open</b>.</span></li>
+            <li><span>Click <b>Open</b> in the warning. Right-clicking once is what makes the Open button appear.</span></li>
+            <li><span>If it still refuses, use <b>System Settings</b> â†’ <b>Privacy &amp; Security</b> â†’ <b>Open Anyway</b>.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <p class="meta" style="margin:24px 0 10px">If macOS says â€œKyro is damaged and canâ€™t be openedâ€</p>
+      <p class="note" style="margin:0 0 10px">That message means the download was blocked because Kyro has no Apple signature â€” the file is fine. Clear the flag once, then open the app normally:</p>
+      <pre class="term"><code>xattr -dr com.apple.quarantine /Applications/Kyro.app</code></pre>
+      <p class="note" style="margin:10px 0 0">To run that: press <b>âŒ˜ Space</b>, type <b>Terminal</b>, press Return, paste the line, press Return. No output means it worked.</p>
+
+      <p class="meta" style="margin:24px 0 10px">Still not opening?</p>
+      <ul class="plain">
+        <li><b>It bounces once and quits.</b> You probably unzipped the Intel file on Apple silicon, or the reverse. Download the other one.</li>
+        <li><b>â€œKyro.app is not supported on this type of Mac.â€</b> Same cause â€” wrong architecture, get the other file.</li>
+        <li><b>Nothing happens at all.</b> Confirm you dragged it into <b>Applications</b> and are opening it from there, not from Downloads.</li>
+        <li><b>It opens to a blank window.</b> Quit it (âŒ˜Q), open it again. Kyro needs a normal internet connection to sign you in.</li>
+      </ul>
+
+      <p class="note" style="margin:18px 0 0">macOS 11 Big Sur or newer is required. Every step above is a one-time thing â€” after the first successful launch the app opens normally, and later updates install themselves.</p>
+    </section>
+
+    <section class="card" id="access" aria-labelledby="accessTitle">
+      <h2 id="accessTitle">How to get access</h2>
+      <ol class="steps">
+        <li><span>Join the <a href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer"><b>Kyro Discord</b></a>.</span></li>
+        <li><span>Verify in <b>#verify</b> so the server knows you are a member.</span></li>
+        <li><span>Install the app, then press <b>Continue with Discord</b>.</span></li>
+        <li><span>The vault opens. No password, and nothing is stored on a server.</span></li>
+      </ol>
+      <p class="note">Not a member yet? Join the Discord and verify first. The app checks your membership when you sign in.</p>
+      <p style="margin-top:18px"><a class="btn btn-discord" href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">Join the Kyro Discord</a></p>
+    </section>
+
+    <p class="foot">Kyro Â· the website is taken down Â· use the app</p>
   </main>
+  <script src="/js/download.js" defer></script>
 </body>
 </html>
