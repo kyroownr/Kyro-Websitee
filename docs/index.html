@@ -4,950 +4,321 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://kyro-auth.kyro-ownr.workers.dev https://discord.com; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kyro — Free Tools &amp; Resources for Editors</title>
-  <meta name="description" content="Kyro is a small editor community sharing useful After Effects resources and courses for people who can’t afford expensive tools." />
-  <meta name="theme-color" content="#08090d" />
-
-  <!-- Social preview. og:url / og:image must stay absolute: link crawlers
-       resolve them outside the page, so a relative path renders no card. -->
-  <link rel="canonical" href="https://kyro.new.tg/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Kyro" />
-  <meta property="og:url" content="https://kyro.new.tg/" />
-  <meta property="og:title" content="Kyro — Free Tools &amp; Resources for Editors" />
-  <meta property="og:description" content="Free After Effects software and resources for editors. Downloads verified through the Kyro Discord." />
-  <meta property="og:image" content="https://kyro.new.tg/assets/kyro-preview.png" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Kyro — free tools and resources for editors" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Kyro — Free Tools &amp; Resources for Editors" />
-  <meta name="twitter:description" content="Free After Effects software and resources for editors. Downloads verified through the Kyro Discord." />
-  <meta name="twitter:image" content="https://kyro.new.tg/assets/kyro-preview.png" />
-
-  <!-- Favicon: official Kyro wordmark -->
+  <title>Kyro — the website is taken down, use the app</title>
+  <meta name="description" content="The Kyro website is taken down. Only the Kyro app works now. Download it for Windows, Android or macOS and follow the step-by-step install help." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#090a0d" />
   <link rel="icon" type="image/png" href="/assets/kyro-icon.png" />
-
+  <link rel="canonical" href="https://kyro.new.tg/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://kyro-auth.kyro-ownr.workers.dev" crossorigin />
-  <link rel="dns-prefetch" href="https://discord.com" />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="all" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
 
-  <link rel="stylesheet" href="/css/styles.css?v=08a7ce2e" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090a0d;
+      --line: rgba(255, 255, 255, 0.09);
+      --white: #f5f5f7;
+      --silver: #c7c8cc;
+      --muted: #9a9ca5;
+      --dim: #7a7c87;
+      --discord: #5865f2;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", ui-monospace, Menlo, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --glass: blur(24px) saturate(180%);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(760px 420px at 50% -12%, rgba(255, 255, 255, 0.07), transparent 72%),
+        radial-gradient(620px 380px at 88% 8%, rgba(88, 101, 242, 0.10), transparent 70%),
+        var(--bg);
+      color: var(--white);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .mono { font-family: var(--mono); }
+
+    .wrap { width: min(720px, 100% - 40px); margin: 0 auto; padding: 34px 0 60px; }
+
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 42px;
+    }
+    .nav-logo { display: inline-flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -0.01em; }
+    .nav-logo img { width: 26px; height: 26px; border-radius: 7px; }
+    .nav-link { font-size: 0.78rem; color: var(--muted); }
+    .nav-link:hover { color: var(--white); }
+
+    .mark { width: 58px; height: 58px; border-radius: 15px; display: block; margin-bottom: 18px; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver);
+      margin: 0 0 10px;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #ff453a; box-shadow: 0 0 10px #ff453a; }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a2a8 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .lede { margin: 0; color: var(--muted); font-size: 0.98rem; max-width: 58ch; }
+    .lede b { color: var(--white); font-weight: 600; }
+
+    .card {
+      margin: 30px 0 0;
+      padding: 24px clamp(18px, 4vw, 26px);
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: rgba(22, 24, 30, 0.72);
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      scroll-margin-top: 20px;
+    }
+
+    .notice {
+      border-color: rgba(255, 69, 58, 0.35);
+      background: linear-gradient(180deg, rgba(255, 69, 58, 0.10), rgba(22, 24, 30, 0.72));
+    }
+    .notice p { margin: 0; color: var(--silver); font-size: 0.92rem; }
+    .notice b { color: var(--white); }
+
+    .card-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--mono); font-size: 0.62rem; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver);
+      margin: 0 0 12px;
+    }
+    .card-label .dot { background: #30d158; box-shadow: 0 0 10px #30d158; }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 22px; border-radius: 980px;
+      border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05);
+      font-size: 0.86rem; font-weight: 600; letter-spacing: -0.01em;
+      transition: transform 0.2s var(--ease), background 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+    .btn-primary {
+      border-color: rgba(255, 255, 255, 0.24);
+      background: linear-gradient(180deg, #ffffff, #d4d6db);
+      color: #0a0b0d;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 26px rgba(255, 255, 255, 0.16); }
+    .btn-alt { border-color: rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.07); }
+    .btn-alt:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.34); transform: translateY(-1px); }
+    .btn-discord { border-color: rgba(88, 101, 242, 0.4); background: rgba(88, 101, 242, 0.12); }
+    .btn-discord:hover { background: var(--discord); border-color: var(--discord); transform: translateY(-1px); }
+
+    .meta { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.55; }
+
+    h2 { font-size: 0.95rem; letter-spacing: -0.01em; margin: 0 0 12px; }
+    h3 { font-size: 0.86rem; letter-spacing: -0.01em; margin: 22px 0 10px; color: var(--white); }
+    .steps { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: step; }
+    .steps li { display: grid; grid-template-columns: 26px 1fr; gap: 10px; align-items: start; color: var(--muted); font-size: 0.9rem; }
+    .steps li::before {
+      counter-increment: step; content: counter(step);
+      display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+      border: 1px solid var(--line); color: var(--silver);
+      font-family: var(--mono); font-size: 0.7rem;
+    }
+    .steps b { color: var(--white); font-weight: 600; }
+    .steps a { color: var(--silver); text-decoration: underline; text-underline-offset: 3px; }
+
+    .note { margin: 18px 0 0; color: var(--dim); font-size: 0.78rem; }
+    .note b { color: var(--silver); font-weight: 600; }
+    .foot { margin: 34px 0 0; text-align: center; color: var(--dim); font-size: 0.72rem; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; }
+
+    .plain { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.88rem; }
+    .plain li { position: relative; padding-left: 18px; }
+    .plain li::before {
+      content: ""; position: absolute; left: 4px; top: 0.62em;
+      width: 5px; height: 5px; border-radius: 50%; background: var(--dim);
+    }
+    .plain b { color: var(--white); font-weight: 600; }
+    .plain a { color: var(--silver); text-decoration: underline; text-underline-offset: 3px; }
+
+    .split { display: grid; gap: 24px; margin-top: 22px; }
+    @media (min-width: 640px) { .split { grid-template-columns: 1fr 1fr; gap: 28px; } }
+
+    .term {
+      margin: 0; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--line); background: rgba(0, 0, 0, 0.45);
+      font-family: var(--mono); font-size: 0.76rem; color: #d8dae0;
+      overflow-x: auto; white-space: pre; -webkit-user-select: all; user-select: all;
+    }
+    .term code { font-family: inherit; }
+
+    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 12px; border-radius: 980px;
+      border: 1px solid var(--line); color: var(--muted);
+      font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .pill:hover { color: var(--white); border-color: rgba(255, 255, 255, 0.28); }
+  </style>
 </head>
 <body>
+  <main class="wrap">
+    <nav class="nav">
+      <a class="nav-logo" href="/"><img src="/assets/kyro-icon.png" alt="" width="26" height="26" />Kyro</a>
+      <a class="nav-back nav-link" href="#download">Download the app ↓</a>
+    </nav>
 
-  <!-- ============ Minimal top navbar (full width) ============ -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="nav-logo" href="#" id="brandLink" aria-label="Kyro — home">
-        <img class="nav-logo-mark" src="/assets/kyro-icon.png" alt="" width="26" height="26" />
-        <span class="nav-logo-text">Kyro</span>
-      </a>
+    <img class="mark" src="/assets/kyro-icon.png" alt="Kyro" width="58" height="58" />
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Website taken down</p>
+    <h1>The Kyro website is taken down.</h1>
+    <p class="lede">This website no longer works. <b>Only the Kyro app is functional now</b> — download the app, open it and use everything from there. Nothing else on this site is available.</p>
 
-      <nav class="nav-right" aria-label="Site">
-        <button type="button" class="nav-link" id="paletteOpen">Search</button>
-        <a class="nav-link" href="/incoming">Incoming</a>
-        <a class="nav-link" href="/courses">Courses</a>
-        <a class="nav-link" href="/guide">Guide</a>
-        <a class="nav-link" href="/easykyro">EasyKyro</a>
-        <a class="nav-link" href="/about">About</a>
-        <a class="nav-link" href="#discordCard">Community</a>
-        <button type="button" class="nav-link" id="requestsOpen">Requests</button>
-        <button type="button" class="nav-link" id="feedbackOpen">Feedback</button>
+    <section class="card notice" aria-label="Notice">
+      <p><b>Use the app instead.</b> The vault, every download link and every install guide now live inside the Kyro app. Pick your platform below, install it once, and the app keeps itself updated.</p>
+    </section>
 
-        <button type="button" class="nav-icon-btn" id="savedBtn" aria-label="Open saved vault" title="Saved Vault">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M18 21 12 16.5 6 21V4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8z"/></svg>
-          <span class="count-badge mono" id="savedCount" hidden>0</span>
-        </button>
-
-        <!-- Rendered by app.js: Login button when logged out, profile pill when logged in -->
-        <div class="nav-auth" id="authSlot"></div>
-      </nav>
-    </div>
-  </header>
-
-  <main class="shell">
-    <!-- ============ Centered editorial hero ============ -->
-    <section class="hero">
-      <p class="hero-eyebrow mono">Created by editors, for editors — shared by the community.</p>
-      <h1 class="hero-title">Good tools shouldn’t be out of reach.</h1>
-      <p class="hero-sub">Kyro is a small editor community sharing After Effects resources for people who can’t afford expensive tools. Every listing, preview and install guide is free to read with no account. A Kyro Discord membership unlocks the files themselves — the download links, the archive passwords and the #help channel.</p>
-
-      <div class="hero-search-wrap">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <button type="button" class="hero-search" id="heroSearch">Search the Kyro Vault…</button>
-        <span class="hero-search-kbd mono" aria-hidden="true"><span id="heroKbdKey">Ctrl</span><span>K</span></span>
-      </div>
-
-      <div class="os-toggle" role="group" aria-label="Choose operating system">
-        <button type="button" class="os-toggle-btn is-active" data-os="windows" aria-pressed="true">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2.3l6.5-.9v6.3H0V2.3zm7.3-1L16 0v7.7H7.3V1.3zM0 8.6h6.5v6.3L0 14V8.6zm7.3 0H16V16l-8.7-1.2V8.6z"/></svg>
-          Windows
-        </button>
-        <button type="button" class="os-toggle-btn" data-os="macos" aria-pressed="false">
-          <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M13.1 8.5c0-1.7 1.4-2.6 1.5-2.6-.8-1.2-2.1-1.3-2.5-1.4-1.1-.1-2.1.6-2.7.6-.6 0-1.4-.6-2.3-.6-1.2 0-2.3.7-2.9 1.7-1.2 2.1-.3 5.3.9 7 .6.9 1.3 1.8 2.2 1.8.9 0 1.2-.6 2.3-.6s1.4.6 2.3.5c1 0 1.6-.8 2.1-1.7.7-1 1-2 1-2-.1 0-1.9-.7-1.9-2.7zM11.3 3.5c.5-.6.8-1.4.7-2.2-.7 0-1.5.5-2 1.1-.4.5-.8 1.3-.7 2.1.8.1 1.5-.4 2-1z"/></svg>
-          macOS
-        </button>
-      </div>
-
-      <!-- The join action sits beside the explanation of what membership
-           unlocks, with the free-browsing guarantee and the safety links so a
-           new visitor can decide without scrolling. -->
-      <div class="hero-actions">
-        <a class="btn btn-discord" href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.9A17.4 17.4 0 0 0 15.9 3.5l-.3.5a16 16 0 0 0-7.1 0l-.3-.5c-1.6.3-3.1.8-4.4 1.5C.6 9.1-.2 12.7.1 16.2 1.7 17.5 3.7 18.4 5.8 19l1-1.6-1.9-.8.5-.4c3.8 1.7 8 1.7 11.9 0l.5.4-1.9.8 1 1.6c2.1-.6 4.1-1.5 5.7-2.9.4-4-.8-7.5-3.3-11.2ZM8.5 14c-.9 0-1.7-.9-1.7-1.9s.7-1.9 1.7-1.9c.9 0 1.7.9 1.7 1.9s-.8 1.9-1.7 1.9Zm7 0c-.9 0-1.7-.9-1.7-1.9s.8-1.9 1.7-1.9c1 0 1.7.9 1.7 1.9s-.7 1.9-1.7 1.9Z"/></svg>
-          Join Kyro Discord
+    <section class="card" id="download" aria-labelledby="downloadTitle">
+      <p class="card-label"><span class="dot" aria-hidden="true"></span>Download · Version <span id="appVer">latest</span></p>
+      <h2 id="downloadTitle">Get the Kyro app.</h2>
+      <div class="actions">
+        <a class="btn btn-primary" data-asset="Kyro-Setup.exe" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-Setup.exe" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for Windows <span class="meta">exe</span>
         </a>
-        <p class="hero-trust">
-          <span>Browsing stays free — no account needed.</span>
-          <a class="hero-trust-link" href="#aboutDownloads">How downloads are checked</a>
-          <span class="hero-trust-sep" aria-hidden="true">·</span>
-          <a class="hero-trust-link" href="/policy">Safety &amp; policy</a>
-        </p>
+        <a class="btn btn-alt" data-asset="Kyro-Android.apk" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-Android.apk" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for Android <span class="meta">apk</span>
+        </a>
+        <a class="btn btn-alt" data-asset="Kyro-mac-arm64.zip" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-mac-arm64.zip" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for macOS <span class="meta">Apple silicon</span>
+        </a>
+        <a class="btn btn-alt" data-asset="Kyro-mac-x64.zip" href="https://github.com/kyroownr/Kyro-Websitee/releases/latest/download/Kyro-mac-x64.zip" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          Download for macOS (Intel) <span class="meta">Intel</span>
+        </a>
+      </div>
+      <p class="note">Windows 10 or newer · macOS 11 Big Sur or newer · Android 8 or newer. The app updates itself, so you only install it once.</p>
+      <div class="pills" aria-label="Jump to install help">
+        <a class="pill" href="#windows">Windows steps</a>
+        <a class="pill" href="#android">Android steps</a>
+        <a class="pill" href="#mac">Mac steps</a>
+        <a class="pill" href="#access">Getting access</a>
       </div>
     </section>
 
-    <!-- ============ Flush browse grid — the lists themselves live on the
-     /windows and /macos pages, exactly like keyfla.me ==================== -->
-    <p class="section-label section-label--browse">Browse</p>
-    <div class="browse" id="browseGrid"></div>
-
-    <!-- ============ Next step: the membership, below the two platform paths
-     so it reads as the next step rather than a competing call to action. ==== -->
-    <section class="access-strip" id="accessStrip" aria-live="polite"></section>
-
-    <p class="notice" id="notice">
-      <span class="notice-dot" aria-hidden="true"></span>
-      <span class="notice-body">
-        <span class="notice-text">Everything here is free. Browsing, previews and install guides need no account; a Kyro Discord membership unlocks the download links, the archive passwords and the #help channel. Scan before you install — unsigned AE extensions often trigger false positives.</span>
-        <span class="notice-sub">Publisher, file type, licence and any review record are shown on every listing. Found a problem? Report it in the <a class="notice-link" href="#discordCard">Kyro Discord</a>.</span>
-      </span>
-    </p>
-
-    <!-- ============ Recently added (real listings + previews) ============ -->
-    <section class="recent-section" aria-labelledby="recentTitle">
-      <p class="section-label" style="margin-top:36px;">Recently added</p>
-      <h2 class="sr-only" id="recentTitle">Recently added resources</h2>
-      <div class="grid recent-grid" id="recentGrid"></div>
-      <!-- Flagship row: compact, full width, built from the live AppleFX listing. -->
-      <button type="button" class="applefx-row" id="applefxRow" hidden aria-label="Open the AppleFX listing"></button>
+    <section class="card" id="windows" aria-labelledby="winTitle">
+      <h2 id="winTitle">Installing on Windows</h2>
+      <ol class="steps">
+        <li><span>Press <b>Download for Windows</b> above. The file is called <b>Kyro-Setup.exe</b>.</span></li>
+        <li><span>Open the downloaded file — usually in your <b>Downloads</b> folder.</span></li>
+        <li><span>If Windows shows a blue <b>“Windows protected your PC”</b> box, click <b>More info</b>, then <b>Run anyway</b>.</span></li>
+        <li><span>Follow the installer and open <b>Kyro</b> from the Start menu or desktop shortcut.</span></li>
+        <li><span>Press <b>Continue with Discord</b> and sign in — the app opens the vault for you.</span></li>
+      </ol>
+      <p class="note"><b>SmartScreen took the file away?</b> Open Windows Security → <b>Protection history</b>, find the blocked item and choose <b>Actions → Allow on device</b>, then run the setup again.</p>
     </section>
 
-    <!-- ============ How Kyro works (community, not a pitch) ============ -->
-    <section class="works" aria-labelledby="worksTitle">
-      <p class="section-label">How Kyro works</p>
-      <h2 class="works-title" id="worksTitle">A small vault, kept useful by the people who edit with it.</h2>
-      <div class="works-grid">
-        <article class="works-step">
-          <span class="works-num mono">01</span>
-          <h3>Editors share what they use</h3>
-          <p>Contributors and the Kyro team add software, plugins, presets, project files and courses, with the original creator credited wherever it is known.</p>
-        </article>
-        <article class="works-step">
-          <span class="works-num mono">02</span>
-          <h3>Uploads are reviewed before they publish</h3>
-          <p>Contributor submissions wait for owner approval; owner uploads go live directly. Review details appear on a listing only when they were actually recorded.</p>
-        </article>
-        <article class="works-step">
-          <span class="works-num mono">03</span>
-          <h3>Browse first, join to download</h3>
-          <p>Descriptions, previews and guides are open to everyone. Files and links unlock with a Kyro Discord membership so the vault stays with working editors.</p>
-        </article>
-        <article class="works-step">
-          <span class="works-num mono">04</span>
-          <h3>Requests shape what comes next</h3>
-          <p>The requests board is where the community asks for a tool or an install guide. Shipped requests are marked as added.</p>
-        </article>
-      </div>
-
-      <!-- Compact trust block: sourcing, review records and the report path -->
-      <div class="trust-row">
-        <a class="trust-item" href="/contribute">
-          <b>Where resources come from</b>
-          <span>Contributors and the Kyro team add the files; the original creator is credited where it is known.</span>
-        </a>
-        <a class="trust-item" href="#aboutDownloads">
-          <b>What review details show</b>
-          <span>Reviewer, date and checks appear only when they were recorded. Missing details say “Not provided”.</span>
-        </a>
-        <a class="trust-item" href="#discordCard">
-          <b>Report a broken or unsafe link</b>
-          <span>Send it to the Kyro Discord; it is reviewed and removed if needed.</span>
-        </a>
-      </div>
+    <section class="card" id="android" aria-labelledby="androidTitle">
+      <h2 id="androidTitle">Installing on Android</h2>
+      <ol class="steps">
+        <li><span>Press <b>Download for Android</b> above. The file is called <b>Kyro-Android.apk</b>.</span></li>
+        <li><span>Open the downloaded file from the notification bar or <b>Files → Downloads</b>.</span></li>
+        <li><span>When Android asks, allow <b>Install unknown apps</b> for your browser or the Files app, then go back and tap <b>Install</b>.</span></li>
+        <li><span>If <b>Play Protect</b> warns about an unknown app, tap <b>More details → Install anyway</b>.</span></li>
+        <li><span>Open <b>Kyro</b>, press <b>Continue with Discord</b> and sign in.</span></li>
+      </ol>
+      <p class="note"><b>No install button?</b> Tap the three-dot menu in the browser and choose <b>Open in Downloads</b>, then tap the APK again. On newer Android you may need to enable <b>Install unknown apps</b> for the app you are opening the file from (Settings → Apps → Special app access → Install unknown apps). Android 8 or newer is required.</p>
     </section>
 
-    <!-- ============ About downloads (transparent access copy) ============ -->
-    <details class="about-downloads" id="aboutDownloads">
-      <summary>About downloads</summary>
-      <div class="about-downloads-body">
-        <p>Everything on Kyro is free to browse. When you press download, the site asks you to sign in with Discord and checks that you are a member of the Kyro server. That check happens at download time only — you never need an account to read a listing, view previews or open an install guide.</p>
-        <p>Some listings point to the creator’s own host instead of a file stored by Kyro. Archive passwords, when a listing has one, are shown next to the download after your membership is confirmed.</p>
-        <p>Scan anything you download before opening it. Unsigned After Effects extensions (<code>.zxp</code>, <code>.jsxbin</code>) commonly trigger antivirus warnings; a warning is not proof that a file is unsafe, and a clean result is not proof that it is safe. We only show review or scan details that a listing actually provides.</p>
-        <p>Listings show where the resource came from and who submitted or reviewed it where that information was recorded. If review or scan details are missing, they are marked “Not provided” rather than assumed.</p>
-        <p>Found something broken, out of date, or shared without permission? Report it in the <a class="prose-link" href="#discordCard">Kyro Discord</a> and it will be reviewed and removed if needed. Course listings should point to the creator’s original page when the course cannot be redistributed; contributors confirm they have the right to share or link what they submit.</p>
-      </div>
-    </details>
+    <section class="card" id="mac" aria-labelledby="macTitle">
+      <h2 id="macTitle">Installing on a Mac</h2>
+      <p class="note" style="margin:0 0 16px">This is the part that catches most people. Kyro is not signed with an Apple Developer certificate yet, so macOS blocks the first launch and does not always offer an obvious button. Use the steps for your macOS version.</p>
 
-    <section class="application-cta" aria-labelledby="applyCtaTitle">
-      <div>
-        <p class="section-label">Join the team</p>
-        <h2 id="applyCtaTitle">Want to be part of Kyro?</h2>
-        <p>Editors, curators, and contributors — help build the vault and support the community.</p>
+      <p class="meta" style="margin:0 0 10px">Step 1 · Pick the right file</p>
+      <ul class="plain">
+        <li><b>Apple silicon</b> (M1, M2, M3, M4) → <b>Kyro-mac-arm64.zip</b></li>
+        <li><b>Intel</b> Mac → <b>Kyro-mac-x64.zip</b></li>
+      </ul>
+      <p class="note" style="margin:8px 0 22px">Not sure which you have? Open the Apple menu in the top-left corner → <b>About This Mac</b>. If the Chip line says Apple M1/M2/M3/M4, use the arm64 file.</p>
+
+      <p class="meta" style="margin:0 0 10px">Step 2 · Put it in Applications</p>
+      <ul class="plain">
+        <li>Double-click the downloaded <b>.zip</b> — macOS unpacks a <b>Kyro</b> app next to it.</li>
+        <li>Drag <b>Kyro</b> into your <b>Applications</b> folder.</li>
+        <li>Do <b>not</b> run it from Downloads or from inside the zip preview; macOS blocks it there and remembers the decision.</li>
+      </ul>
+
+      <div class="split">
+        <div>
+          <p class="meta" style="margin:0 0 10px">Step 3 · macOS 15 Sequoia and later</p>
+          <ol class="steps">
+            <li><span>Double-click <b>Kyro</b> in Applications. A warning appears — click <b>Done</b>, not <b>Move to Bin</b>.</span></li>
+            <li><span>Open <b>System Settings</b> → <b>Privacy &amp; Security</b>.</span></li>
+            <li><span>Scroll <b>down</b> to the <b>Security</b> section. An <b>Open Anyway</b> button sits there for a few minutes after the blocked launch.</span></li>
+            <li><span>Click <b>Open Anyway</b>, then enter your Mac password or use Touch ID.</span></li>
+            <li><span>Open Kyro again and confirm <b>Open</b>. It launches normally from then on.</span></li>
+          </ol>
+          <p class="note"><b>No “Open Anyway” button?</b> It only appears right after a blocked launch, and only if you launched Kyro from Applications. Open Kyro once more, then go straight back to that screen. Still nothing? Use the Terminal fix below.</p>
+        </div>
+        <div>
+          <p class="meta" style="margin:0 0 10px">Step 3 · macOS 14 Sonoma and earlier</p>
+          <ol class="steps">
+            <li><span>Right-click (or Control-click) <b>Kyro</b> in Applications and choose <b>Open</b>.</span></li>
+            <li><span>Click <b>Open</b> in the warning. Right-clicking once is what makes the Open button appear.</span></li>
+            <li><span>If it still refuses, use <b>System Settings</b> → <b>Privacy &amp; Security</b> → <b>Open Anyway</b>.</span></li>
+          </ol>
+        </div>
       </div>
-      <button type="button" class="btn btn-primary application-pill" id="applyOpen">Apply</button>
+
+      <p class="meta" style="margin:24px 0 10px">If macOS says “Kyro is damaged and can’t be opened”</p>
+      <p class="note" style="margin:0 0 10px">That message means the download was blocked because Kyro has no Apple signature — the file is fine. Clear the flag once, then open the app normally:</p>
+      <pre class="term"><code>xattr -dr com.apple.quarantine /Applications/Kyro.app</code></pre>
+      <p class="note" style="margin:10px 0 0">To run that: press <b>⌘ Space</b>, type <b>Terminal</b>, press Return, paste the line, press Return. No output means it worked.</p>
+
+      <p class="meta" style="margin:24px 0 10px">Still not opening?</p>
+      <ul class="plain">
+        <li><b>It bounces once and quits.</b> You probably unzipped the Intel file on Apple silicon, or the reverse. Download the other one.</li>
+        <li><b>“Kyro.app is not supported on this type of Mac.”</b> Same cause — wrong architecture, get the other file.</li>
+        <li><b>Nothing happens at all.</b> Confirm you dragged it into <b>Applications</b> and are opening it from there, not from Downloads.</li>
+        <li><b>It opens to a blank window.</b> Quit it (⌘Q), open it again. Kyro needs a normal internet connection to sign you in.</li>
+      </ul>
+
+      <p class="note" style="margin:18px 0 0">macOS 11 Big Sur or newer is required. Every step above is a one-time thing — after the first successful launch the app opens normally, and later updates install themselves.</p>
     </section>
 
-    <!-- ============ Split community banner (rendered by app.js) ============ -->
-    <section class="banner" id="discordCard" aria-label="Kyro Discord"></section>
+    <section class="card" id="access" aria-labelledby="accessTitle">
+      <h2 id="accessTitle">How to get access</h2>
+      <ol class="steps">
+        <li><span>Join the <a href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer"><b>Kyro Discord</b></a>.</span></li>
+        <li><span>Verify in <b>#verify</b> so the server knows you are a member.</span></li>
+        <li><span>Install the app, then press <b>Continue with Discord</b>.</span></li>
+        <li><span>The vault opens. No password, and nothing is stored on a server.</span></li>
+      </ol>
+      <p class="note">Not a member yet? Join the Discord and verify first. The app checks your membership when you sign in.</p>
+      <p style="margin-top:18px"><a class="btn btn-discord" href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer">Join the Kyro Discord</a></p>
+    </section>
+
+    <p class="foot">Kyro · the website is taken down · use the app</p>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-main">
-        <div class="footer-left">
-          <span class="brand-word mono">KYRO <span class="brand-heart" aria-hidden="true">&lt;3</span></span>
-          <span class="stamp-badge mono" id="siteUpdated">—</span>
-        </div>
-        <div class="footer-links">
-          <a href="/about">About</a>
-          <a href="/contribute">Contribute</a>
-          <a href="/policy">Policy</a>
-          <a href="#discordCard">Kyro Discord</a>
-          <a href="https://discord.gg/N3KJBSWrkR" target="_blank" rel="noopener noreferrer" id="footerInvite">Invite ↗</a>
-        </div>
-      </div>
-      <div class="footer-meta mono">
-        <p>© 2026, Est. Nov 2026 · Kyro</p>
-        <p><span id="footerDomain">kyro.new.tg</span></p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ============ Command palette (Ctrl+K) ============ -->
-  <div class="overlay overlay-top" id="paletteOverlay" hidden>
-    <div class="palette" role="dialog" aria-modal="true" aria-label="Quick search">
-      <div class="palette-input">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input type="text" id="paletteInput" placeholder="Search the Kyro Vault — titles, tags, file formats…" autocomplete="off" spellcheck="false" aria-controls="paletteResults" />
-        <kbd class="mono">Esc</kbd>
-      </div>
-      <div class="palette-results" id="paletteResults" role="listbox" aria-label="Search results"></div>
-      <div class="palette-foot mono">
-        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
-        <span><kbd>Enter</kbd> inspect</span>
-        <span><kbd id="paletteKbdHint">Ctrl K</kbd> toggle</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- ============ Resource detail modal ============ -->
-  <div class="overlay" id="modalOverlay" hidden>
-    <div class="modal" id="modalBox" role="dialog" aria-modal="true" aria-label="Resource details"></div>
-  </div>
-
-  <!-- ============ Saved Vault drawer ============ -->
-  <div class="scrim" id="drawerScrim" hidden></div>
-  <aside class="drawer" id="vaultDrawer" aria-hidden="true" aria-label="Saved vault">
-    <div class="drawer-head">
-      <div>
-        <h3 class="drawer-title">Saved Vault</h3>
-        <p class="drawer-sub mono" id="vaultCount">0 assets</p>
-      </div>
-      <button type="button" class="close-x" id="drawerClose" aria-label="Close vault"></button>
-    </div>
-    <div class="vault-list" id="vaultList"></div>
-    <div class="drawer-foot">
-      <button class="btn btn-ghost danger" id="vaultClear" type="button">Clear all</button>
-    </div>
-  </aside>
-
-  <!-- ============ Requests / wishlist drawer ============ -->
-  <aside class="drawer" id="requestsDrawer" aria-hidden="true" aria-label="Tool requests">
-    <div class="drawer-head">
-      <div>
-        <h3 class="drawer-title">Requests</h3>
-        <p class="drawer-sub mono" id="requestCount">loading…</p>
-      </div>
-      <div class="req-head-actions">
-        <button type="button" class="btn btn-ghost btn-sm mono" id="reqNewRequest" aria-expanded="false" aria-controls="reqCompose reqGate">+ New Request</button>
-        <button type="button" class="close-x" id="requestsClose" aria-label="Close requests"></button>
-      </div>
-    </div>
-
-    <div class="req-scroll">
-      <div class="req-controls">
-        <div class="cat-row" id="reqSort" role="group" aria-label="Sort requests">
-          <button type="button" class="cat-chip mono" data-req-sort="top" aria-pressed="true">TOP VOTED</button>
-          <button type="button" class="cat-chip mono" data-req-sort="newest" aria-pressed="false">NEWEST</button>
-          <button type="button" class="cat-chip mono" data-req-sort="added" aria-pressed="false">ADDED</button>
-        </div>
-        <div class="cat-row" id="reqFilters" role="group" aria-label="Filter requests">
-          <button type="button" class="cat-chip mono" data-req-filter="all" aria-pressed="true">ALL</button>
-          <button type="button" class="cat-chip mono" data-req-filter="extension" aria-pressed="false">EXTENSION</button>
-          <button type="button" class="cat-chip mono" data-req-filter="script" aria-pressed="false">SCRIPT</button>
-          <button type="button" class="cat-chip mono" data-req-filter="preset" aria-pressed="false">PRESET</button>
-          <button type="button" class="cat-chip mono" data-req-filter="project" aria-pressed="false">PROJECT</button>
-          <button type="button" class="cat-chip mono" data-req-filter="soundfx" aria-pressed="false">SOUND FX</button>
-        </div>
-      </div>
-
-      <div class="req-compose" id="reqCompose" inert>
-        <div class="req-compose-inner">
-          <form class="req-fields" id="reqForm">
-            <label class="field">
-              <span class="field-label mono">Title</span>
-              <input class="field-input" type="text" id="reqTitle" minlength="3" maxlength="90" placeholder="What should the vault add next?" autocomplete="off" required />
-            </label>
-            <div class="req-similar" id="reqSimilar" aria-live="polite" hidden></div>
-            <div class="field">
-              <span class="field-label mono" id="reqCatLabel">Category</span>
-              <div class="cat-row" id="reqCategories" role="group" aria-labelledby="reqCatLabel"></div>
-            </div>
-            <div class="field">
-              <span class="field-label mono" id="reqOsLabel">OS</span>
-              <div class="cat-row" id="reqOs" role="group" aria-labelledby="reqOsLabel">
-                <button type="button" class="cat-chip mono" data-req-os="windows" aria-pressed="false">WINDOWS</button>
-                <button type="button" class="cat-chip mono" data-req-os="macos" aria-pressed="false">MACOS</button>
-                <button type="button" class="cat-chip mono" data-req-os="both" aria-pressed="false">BOTH</button>
-              </div>
-            </div>
-            <div class="field">
-              <span class="field-label mono" id="reqAeLabel">AE Versions</span>
-              <div class="cat-row" id="reqAeVersions" role="group" aria-labelledby="reqAeLabel">
-                <button type="button" class="cat-chip mono" data-req-ae="2024" aria-pressed="false">2024</button>
-                <button type="button" class="cat-chip mono" data-req-ae="2025" aria-pressed="false">2025</button>
-                <button type="button" class="cat-chip mono" data-req-ae="2026" aria-pressed="false">2026</button>
-                <button type="button" class="cat-chip mono" data-req-ae="any" aria-pressed="true">ANY</button>
-              </div>
-            </div>
-            <label class="field">
-              <span class="field-label mono">Reference Link (Optional)</span>
-              <input class="field-input" type="url" id="reqReference" maxlength="500" placeholder="Product page or demo URL" autocomplete="off" />
-            </label>
-            <label class="field">
-              <span class="field-label mono">Short Description</span>
-              <textarea class="field-input" id="reqDesc" rows="3" maxlength="280" placeholder="What it should do, and why you want it."></textarea>
-            </label>
-            <button type="submit" class="btn btn-primary" id="reqSubmit">Submit Request</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="req-gate" id="reqGate" hidden></div>
-      <div class="req-list" id="requestList" aria-live="polite"></div>
-    </div>
-  </aside>
-
-  <!-- ============ Feedback drawer ============ -->
-  <aside class="drawer" id="feedbackDrawer" aria-hidden="true" aria-label="Community feedback">
-    <div class="drawer-head">
-      <div>
-        <h3 class="drawer-title">Feedback</h3>
-        <p class="drawer-sub mono" id="feedbackCount">loading…</p>
-      </div>
-      <div class="req-head-actions">
-        <button type="button" class="btn btn-ghost btn-sm mono" id="feedbackNewBtn" aria-expanded="false" aria-controls="feedbackCompose feedbackGate">+ Give Feedback</button>
-        <button type="button" class="close-x" id="feedbackClose" aria-label="Close feedback"></button>
-      </div>
-    </div>
-
-    <div class="req-scroll">
-      <div class="req-compose" id="feedbackCompose" inert>
-        <div class="req-compose-inner">
-          <form class="req-fields" id="feedbackForm">
-            <div class="field">
-              <span class="field-label mono">Rating (1 to 5 Stars)</span>
-              <div class="cat-row" id="feedbackRatingGroup" role="radiogroup" aria-label="Rating">
-                <button type="button" class="cat-chip mono" data-rating="5" aria-pressed="true">★★★★★ (5)</button>
-                <button type="button" class="cat-chip mono" data-rating="4" aria-pressed="false">★★★★☆ (4)</button>
-                <button type="button" class="cat-chip mono" data-rating="3" aria-pressed="false">★★★☆☆ (3)</button>
-                <button type="button" class="cat-chip mono" data-rating="2" aria-pressed="false">★★☆☆☆ (2)</button>
-                <button type="button" class="cat-chip mono" data-rating="1" aria-pressed="false">★☆☆☆☆ (1)</button>
-              </div>
-            </div>
-
-            <label class="field">
-              <span class="field-label mono">What do you think of the website?</span>
-              <textarea class="field-input" id="feedbackText" rows="3" minlength="5" maxlength="1000" placeholder="Share your experience, thoughts, or overall feedback..." required></textarea>
-            </label>
-
-            <label class="field">
-              <span class="field-label mono">What improvements do you want? (Optional)</span>
-              <textarea class="field-input" id="feedbackImprovements" rows="3" maxlength="1000" placeholder="Features, design changes, new tools or improvements you want to see..."></textarea>
-            </label>
-
-            <label class="field" style="display:flex;align-items:center;gap:8px;cursor:pointer;">
-              <input type="checkbox" id="feedbackAnonymous" />
-              <span class="field-label mono" style="margin-bottom:0;">Post anonymously (hide username &amp; profile picture)</span>
-            </label>
-
-            <button type="submit" class="btn btn-primary" id="feedbackSubmit">Post Feedback</button>
-          </form>
-        </div>
-      </div>
-
-      <div class="req-gate" id="feedbackGate" hidden></div>
-      <div class="req-list" id="feedbackList" aria-live="polite"></div>
-    </div>
-  </aside>
-
-  <dialog class="application-status" id="applicationsStatus" aria-labelledby="applicationsStatusTitle">
-    <h2 id="applicationsStatusTitle">Applications</h2>
-    <p id="applicationsStatusText" aria-live="polite">Checking application status…</p>
-    <div class="application-actions">
-      <a class="btn btn-primary application-pill" href="/apply">Go to Applications</a>
-      <form method="dialog"><button type="submit" class="btn btn-ghost application-pill">Close</button></form>
-    </div>
-  </dialog>
-
-  <!-- ============ Account Settings Modal (Apple Style) ============ -->
-  <div class="account-modal-overlay" id="accountModalOverlay" hidden>
-    <div class="account-modal" id="accountModal" role="dialog" aria-modal="true" aria-label="Account Settings">
-      <button type="button" class="acc-close" id="accountModalClose" aria-label="Close settings">✕</button>
-      
-      <!-- Sidebar Navigation -->
-      <aside class="acc-sidebar">
-        <div class="acc-sidebar-title">Account</div>
-        <nav class="acc-nav">
-          <button type="button" class="acc-tab is-active" data-acc-tab="applications">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-            Applications
-          </button>
-          <button type="button" class="acc-tab" data-acc-tab="requests">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-            Your Requests
-          </button>
-          <button type="button" class="acc-tab" data-acc-tab="vault">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-            Saved Vault
-          </button>
-          <button type="button" class="acc-tab" data-acc-tab="downloads">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download History
-          </button>
-          <button type="button" class="acc-tab" data-acc-tab="settings">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            Settings
-          </button>
-          <button type="button" class="acc-tab" data-acc-tab="uploads" id="accUploadsTab" style="display:none;color:#38bdf8;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-            Vault Uploads
-          </button>
-          <button type="button" class="acc-tab" data-acc-tab="notifications" id="accNotifsTab">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            Notifications
-            <span class="count-badge mono" id="accNotifsCount" style="margin-left:auto;display:none;background:#38bdf8;color:#000;font-size:0.7rem;padding:1px 6px;border-radius:10px;font-weight:700;">0</span>
-          </button>
-        </nav>
-      </aside>
-
-      <!-- Main Panel Area -->
-      <main class="acc-main">
-        <!-- Top Profile Card (matches SS 1 & 2) -->
-        <div class="acc-user-card" id="accUserCard">
-          <div class="acc-user-avatar" id="accUserAvatar">K</div>
-          <div class="acc-user-info">
-            <h2 class="acc-user-name" id="accUserName">Guest</h2>
-            <div class="acc-user-meta" id="accUserMeta">@guest · Not signed in</div>
-          </div>
-        </div>
-
-        <!-- Tab 1: Applications -->
-        <div class="acc-panel is-active" id="accPanelApplications">
-          <h3 class="acc-heading">Applications</h3>
-          <div id="accApplicationsContent">
-            <div class="acc-empty-box">
-              <p class="acc-empty-text">You haven't applied yet.</p>
-              <a class="acc-action-pill" href="/apply">Browse application forms →</a>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 2: Your Requests -->
-        <div class="acc-panel" id="accPanelRequests">
-          <h3 class="acc-heading">Your Requests</h3>
-          <p class="acc-subheading">Track and manage the resources you've requested.</p>
-          <div id="accRequestsContent">
-            <div class="acc-empty-box">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="margin-bottom:12px;opacity:0.6;"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              <p class="acc-empty-text">No requests submitted yet.</p>
-              <button type="button" class="acc-action-pill" id="accOpenRequestsBtn">Browse requests</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 3: Saved Vault -->
-        <div class="acc-panel" id="accPanelVault">
-          <h3 class="acc-heading">Saved Vault</h3>
-          <p class="acc-subheading">Quick access to plugins, tools, and software you bookmarked.</p>
-          <div class="vault-list" id="accVaultList" style="padding:0;"></div>
-        </div>
-
-        <!-- Tab 4: Download History -->
-        <div class="acc-panel" id="accPanelDownloads">
-          <h3 class="acc-heading">Download History</h3>
-          <p class="acc-subheading">Assets unlocked and downloaded in this browser session.</p>
-          <div class="vault-list" id="accDownloadsList" style="padding:0;"></div>
-        </div>
-
-        <!-- Tab 5: Settings (from SS 3) -->
-        <div class="acc-panel" id="accPanelSettings">
-          <!-- Cookie Preferences -->
-          <div class="acc-settings-group">
-            <div class="acc-group-title">
-              <span>Cookie Preferences</span>
-              <a href="/policy" id="accCookiePolicyLink">View Policy</a>
-            </div>
-            <p class="acc-group-desc">We use cookies to provide essential functionality, enhance your experience, and understand how you use our platform. You can customize your preferences below and change them at any time.</p>
-            
-            <div class="acc-row-item">
-              <div class="acc-row-info">
-                <div class="acc-row-title">Essential Cookies</div>
-                <div class="acc-row-sub">Session and auth; always active for the site to function.</div>
-              </div>
-              <span class="mono" style="font-size:0.75rem;color:var(--dim);margin-right:8px;">Always Active</span>
-              <label class="apple-switch"><input type="checkbox" checked disabled><span class="apple-slider"></span></label>
-            </div>
-
-            <div class="acc-row-item">
-              <div class="acc-row-info">
-                <div class="acc-row-title">Functional Cookies</div>
-                <div class="acc-row-sub">Theme, Wiki unlocks, Password hub access.</div>
-              </div>
-              <label class="apple-switch"><input type="checkbox" id="prefFunctional" checked><span class="apple-slider"></span></label>
-            </div>
-
-            <div class="acc-row-item">
-              <div class="acc-row-info">
-                <div class="acc-row-title">Analytics Cookies</div>
-                <div class="acc-row-sub">Page views and navigation patterns.</div>
-              </div>
-              <label class="apple-switch"><input type="checkbox" id="prefAnalytics" checked><span class="apple-slider"></span></label>
-            </div>
-
-            <button type="button" class="btn btn-danger btn-sm" id="accResetCookies" style="margin-top:10px;">Reset All Preferences</button>
-          </div>
-
-          <!-- Discord -->
-          <div class="acc-settings-group">
-            <div class="acc-group-title"><span>Discord</span></div>
-            <p class="acc-group-desc">Sync verification checks the verified role on your linked Discord account and updates this site. It does not add Premium or Protection in Discord.</p>
-            <button type="button" class="btn btn-ghost btn-sm" id="accSyncDiscord" style="margin-bottom:12px;">🔄 Sync verification</button>
-            <p class="acc-group-desc">No active Premium or Protection membership to claim.</p>
-          </div>
-
-          <!-- Requests Preferences -->
-          <div class="acc-settings-group">
-            <div class="acc-group-title"><span>Requests</span></div>
-            <p class="acc-group-desc">Default preferences for the Requests section. Anonymous default, Discord DMs, timezone, and date format.</p>
-            
-            <div class="acc-row-item">
-              <div class="acc-row-info">
-                <div class="acc-row-title">Anonymous by default</div>
-                <div class="acc-row-sub">Submit new requests anonymously by default</div>
-              </div>
-              <label class="apple-switch"><input type="checkbox" id="prefAnon"><span class="apple-slider"></span></label>
-            </div>
-
-            <div class="acc-row-item">
-              <div class="acc-row-info">
-                <div class="acc-row-title">Discord DM (request completed)</div>
-                <div class="acc-row-sub">Get a Discord DM when your request is completed</div>
-              </div>
-              <label class="apple-switch"><input type="checkbox" id="prefDm" checked><span class="apple-slider"></span></label>
-            </div>
-
-            <div class="acc-row-item">
-              <div class="acc-row-info">
-                <div class="acc-row-title">Timezone</div>
-                <div class="acc-row-sub">Display dates in your timezone</div>
-              </div>
-              <select class="acc-select" id="prefTimezone">
-                <option value="auto">Auto (browser)</option>
-                <option value="utc">UTC</option>
-                <option value="est">EST (UTC-5)</option>
-                <option value="pst">PST (UTC-8)</option>
-              </select>
-            </div>
-
-            <div class="acc-row-item">
-              <div class="acc-row-info">
-                <div class="acc-row-title">Date format</div>
-                <div class="acc-row-sub">How dates are displayed</div>
-              </div>
-              <select class="acc-select" id="prefDateFormat">
-                <option value="relative">Relative (e.g. 2 hours ago)</option>
-                <option value="absolute">Absolute (YYYY-MM-DD)</option>
-              </select>
-            </div>
-          </div>
-
-          <!-- Data & Privacy -->
-          <div class="acc-settings-group">
-            <div class="acc-group-title"><span>Data &amp; Privacy</span></div>
-            <p class="acc-group-desc">Request a copy of your data (GDPR data portability). Our team will process your request and notify you when your export is ready.</p>
-            <button type="button" class="btn btn-ghost btn-sm" id="accExportData">Request Export Data</button>
-          </div>
-        </div>
-
-        <!-- Tab 6: Contributor & Owner Uploads -->
-        <div class="acc-panel" id="accPanelUploads">
-          <h3 class="acc-heading">Vault Uploads &amp; Contributions</h3>
-          <!-- Staff-only: confirmed Discord publish state and optional scan state. -->
-          <div class="acc-settings-group" id="accPublishingGroup" style="display:none;margin-top:14px;">
-            <div class="acc-group-title"><span>Discord sync &amp; scan status</span></div>
-            <p class="acc-group-desc">Only a status confirmed by Discord is shown as posted. Retrying is safe: it updates the existing announcement instead of creating another.</p>
-            <div id="accPublishingStatus" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"></div>
-          </div>
-
-          <p class="acc-subheading">Contributors and Server Owners can submit new tools, plugins, presets, and packs. Contributor uploads are reviewed and approved by the Owner before publishing to Discord and the Vault. Read the <a class="prose-link" href="/contribute">contributor rules</a> before you submit — they cover who can upload, the extra permission a course needs, and how removals work.</p>
-
-          <!-- Owner-only: aggregate site signals (views, sign-ins, downloads, broken links, submissions). -->
-          <div class="acc-settings-group" id="accSignalsGroup" style="display:none;margin-top:14px;">
-            <div class="acc-group-title"><span>Site signals</span></div>
-            <p class="acc-group-desc">Counts only — no cookie, session id, user id or address is stored with them. Refreshes when you open this tab.</p>
-            <div id="accSignalsBody" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;"></div>
-          </div>
-
-          <!-- Upload Form -->
-          <div class="acc-settings-group" style="margin-top:14px;">
-            <div class="acc-group-title"><span>Submit New Resource</span></div>
-            <form id="vaultUploadForm" style="display:flex;flex-direction:column;gap:12px;margin-top:10px;">
-              <!-- Publish mode: a brand-new listing, or a new version of one that
-                   already exists. Update mode edits the live listing in place so
-                   an update never creates a duplicate product. -->
-              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;">
-                <div>
-                  <strong style="color:#38bdf8;font-size:0.88rem;">Publish mode</strong>
-                  <div style="font-size:0.75rem;color:var(--dim);">New upload, or a new version of a listing that is already live?</div>
-                </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:0.82rem;color:#e2e8f0;border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:8px 12px;">
-                    <input type="radio" name="vUpTarget" id="vUpTargetNew" value="new" checked>
-                    New listing
-                  </label>
-                  <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:0.82rem;color:#e2e8f0;border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:8px 12px;">
-                    <input type="radio" name="vUpTarget" id="vUpTargetUpdate" value="update">
-                    Update an existing listing
-                  </label>
-                </div>
-                <div id="vUpExistingWrap" hidden>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Which listing does this update?</label>
-                  <select id="vUpExisting" class="acc-select" style="width:100%;"></select>
-                  <div style="font-size:0.72rem;color:var(--dim);margin-top:4px;">It edits that product in place — title, version, file link, password, banner and notes. No second product is created.</div>
-                </div>
-              </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Resource Title *</label>
-                  <input type="text" id="vUpTitle" placeholder="e.g. Qwix Plugin or Edit Pack" required style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-                </div>
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Website Slug *</label>
-                  <input type="text" id="vUpSlug" placeholder="e.g. qwix-plugin" required style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-                </div>
-              </div>
-
-              <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Resource Type</label>
-                  <select id="vUpKind" class="acc-select" style="width:100%;">
-                    <option value="tool" selected>Tool / Plugin / Pack</option>
-                    <option value="software">Software (Editor)</option>
-                    <option value="course">Course</option>
-                  </select>
-                </div>
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Platform</label>
-                  <select id="vUpOs" class="acc-select" style="width:100%;">
-                    <option value="windows">Windows</option>
-                    <option value="macos">macOS</option>
-                    <option value="both" selected>Windows &amp; macOS</option>
-                  </select>
-                </div>
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Category</label>
-                  <input type="text" id="vUpCategory" placeholder="e.g. Adobe After Effects" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-                </div>
-              </div>
-
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Version</label>
-                  <input type="text" id="vUpVersion" placeholder="e.g. 1.1" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-                </div>
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Approx Size</label>
-                  <input type="text" id="vUpSize" placeholder="e.g. 1.49 MB" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-                </div>
-              </div>
-
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Download URL *</label>
-                  <input type="url" id="vUpDownloadUrl" placeholder="https://..." required style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-                </div>
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Archive Password (Optional)</label>
-                  <input type="text" id="vUpPassword" placeholder="e.g. kyro (leave blank if none)" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-                </div>
-              </div>
-
-              <div style="border:1px solid rgba(56,189,248,0.25);border-radius:10px;padding:12px;background:rgba(56,189,248,0.06);display:grid;gap:10px;">
-                <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-                  <div>
-                    <strong style="display:block;font-size:0.88rem;color:#7dd3fc;">Alternative download links</strong>
-                    <div style="font-size:0.72rem;color:var(--dim);margin-top:2px;">Optional mirrors or backup hosts — if one link is dead, members can still download from another. Up to 5 extra links.</div>
-                  </div>
-                  <button type="button" id="vUpAddAltLink" class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.4);color:#7dd3fc;">+ Add more download links</button>
-                </div>
-                <div id="vUpAltLinks" style="display:grid;gap:8px;"></div>
-              </div>
-
-              <div>
-                <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Banner / Screenshot Image URL (or upload below)</label>
-                <input type="url" id="vUpImageUrl" placeholder="https://... (or drop image below)" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-              </div>
-
-              <!-- Drag, Drop, Paste or Select Picture Box -->
-              <div>
-                <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Upload Picture (Drag &amp; Drop, Select from PC, or Paste)</label>
-                <div id="vUpDropzone" style="border:2px dashed rgba(255,255,255,0.15);border-radius:10px;padding:20px;text-align:center;background:rgba(255,255,255,0.02);cursor:pointer;transition:border-color 0.2s, background 0.2s;">
-                  <input type="file" id="vUpFileInput" accept="image/*" style="display:none;">
-                  <div id="vUpDropzoneText" style="display:flex;flex-direction:column;align-items:center;gap:6px;color:#cbd5e1;font-size:0.88rem;">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="opacity:0.7;"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-                    <span><strong>Click to choose picture from PC</strong>, or drag &amp; drop here</span>
-                    <span style="font-size:0.78rem;color:var(--dim);">You can also press <kbd style="background:rgba(255,255,255,0.1);padding:1px 5px;border-radius:4px;font-family:inherit;">Ctrl+V</kbd> anywhere on this form to paste a screenshot</span>
-                  </div>
-                  <div id="vUpPreviewWrap" style="display:none;margin-top:10px;position:relative;display:none;justify-content:center;">
-                    <img id="vUpImgPreview" src="" alt="Preview" style="max-height:160px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 12px rgba(0,0,0,0.5);">
-                    <button type="button" id="vUpRemoveImg" style="position:absolute;top:-8px;right:-8px;background:#ef4444;color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;">✕</button>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Description / Effects / Notes</label>
-                <textarea id="vUpDetails" rows="3" placeholder="Describe the resource features, installation, or what effects are included..." style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;resize:vertical;"></textarea>
-              <!-- Course-only fields: source attribution, permission, takedown path -->
-              <div class="course-only-fields" id="vUpCourseFields" hidden style="display:grid;gap:10px;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;background:rgba(255,255,255,0.02);">
-                <div>
-                  <label style="display:block;font-size:0.8rem;color:var(--dim);margin-bottom:4px;">Original source URL *</label>
-                  <input type="url" id="vUpSourceUrl" placeholder="https://... — the creator's official course page" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;color:#fff;font-size:0.9rem;">
-                  <div style="font-size:0.72rem;color:var(--dim);margin-top:4px;">If the course cannot be redistributed, submit only this link — do not upload a copy without permission.</div>
-                </div>
-                <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.8rem;color:#e2e8f0;">
-                  <input type="checkbox" id="vUpRights" style="margin-top:3px;width:15px;height:15px;">
-                  <span>I have the right to share this course, or this listing only links to the creator’s original page.</span>
-                </label>
-              </div>
-              </div>
-
-              <!-- Release mode: publish now, or hold it behind the community vote gate -->
-              <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;">
-                <div>
-                  <strong style="color:#38bdf8;font-size:0.88rem;display:flex;align-items:center;gap:6px;">
-                    <span>🚀</span> Release mode
-                  </strong>
-                  <div style="font-size:0.75rem;color:var(--dim);">Choose what happens when you submit this upload.</div>
-                </div>
-                <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:0.82rem;color:#e2e8f0;background:rgba(16,185,129,0.07);border:1px solid rgba(16,185,129,0.25);border-radius:8px;padding:8px 10px;">
-                  <input type="radio" name="vUpMode" id="vUpModeDirect" value="direct" checked style="margin-top:2px;cursor:pointer;width:15px;height:15px;">
-                  <span><strong style="color:#34d399;">Release directly to the Vault</strong><br><span style="color:var(--dim);font-size:0.75rem;">Goes live on the site and to Discord right away. Contributors' uploads go to the owner for approval first.</span></span>
-                </label>
-                <label style="display:flex;align-items:flex-start;gap:9px;cursor:pointer;font-size:0.82rem;color:#e2e8f0;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.25);border-radius:8px;padding:8px 10px;">
-                  <input type="radio" name="vUpMode" id="vUpModeIncoming" value="incoming" style="margin-top:2px;cursor:pointer;width:15px;height:15px;">
-                  <span><strong style="color:#38bdf8;">Send to Incoming</strong><br><span style="color:var(--dim);font-size:0.75rem;">Posts to #incoming and stays gated until the community vote goal is reached. You can still release it early from its card.</span></span>
-                </label>
-                <div id="vUpIncomingOptions" style="display:none;grid-template-columns:1fr 1fr;gap:10px;">
-                  <div>
-                    <label style="display:block;font-size:0.75rem;color:var(--dim);margin-bottom:2px;">Vote Limit to Unlock *</label>
-                    <input type="number" id="vUpVoteLimit" value="5" min="1" max="500" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:6px 10px;color:#fff;font-size:0.85rem;">
-                  </div>
-                </div>
-                <div>
-                  <label style="display:block;font-size:0.75rem;color:var(--dim);margin-bottom:2px;">Optional Release Countdown (Date &amp; Time)</label>
-                  <input type="datetime-local" id="vUpReleaseAt" style="width:100%;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:6px;padding:6px 10px;color:#fff;font-size:0.85rem;">
-                  <div style="font-size:0.7rem;color:var(--dim);margin-top:2px;">Leave empty for immediate release when approved.</div>
-                </div>
-              </div>
-
-              <!-- Optional, opt-in VirusTotal check. Nothing leaves the server unless this is ticked. -->
-              <div style="border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;background:rgba(255,255,255,0.02);display:grid;gap:8px;">
-                <label style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;font-size:0.82rem;color:#e2e8f0;">
-                  <input type="checkbox" id="vUpScan" style="margin-top:3px;width:15px;height:15px;">
-                  <span><strong>Request a VirusTotal scan (optional)</strong><br><span style="font-size:0.74rem;color:var(--dim);">Off by default. You can publish without it.</span></span>
-                </label>
-                <div id="vUpScanNote" hidden style="font-size:0.74rem;line-height:1.5;color:var(--dim);border-top:1px solid rgba(255,255,255,0.07);padding-top:8px;">
-                  If ticked, the resource’s <strong>URL</strong> is sent to VirusTotal and may be shared with security partners or researchers under <a href="https://www.virustotal.com/gui/terms" target="_blank" rel="noopener noreferrer">VirusTotal’s terms</a> and <a href="https://www.virustotal.com/gui/privacy-policy" target="_blank" rel="noopener noreferrer">privacy policy</a>. Kyro does not upload the file itself. A scan is a point-in-time check, not a guarantee that a resource is safe, and “no detections reported” does not mean “verified”.
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary" id="vUpSubmitBtn" style="align-self:flex-start;">Submit Upload to Vault</button>
-            </form>
-          </div>
-
-          <!-- Pending & Approved Submissions List -->
-          <div class="acc-settings-group" style="margin-top:14px;">
-            <div class="acc-group-title"><span id="vUpListTitle">Submissions &amp; Approvals</span></div>
-            <div id="vUpListContent" style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
-              <div class="acc-row-sub">Loading submissions…</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 7: Notifications -->
-        <div class="acc-panel" id="accPanelNotifications">
-          <h3 class="acc-heading">Notification Center</h3>
-          <p class="acc-subheading">Updates on your uploads, review confirmations, and requests.</p>
-          <div id="accNotifsContent" style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
-            <div class="acc-row-sub">Checking notifications…</div>
-          </div>
-        </div>
-      </main>
-    </div>
-  </div>
-
-  <!-- ============ Owner Edit Resource Modal ============ -->
-  <div class="overlay" id="ownerEditModalOverlay" hidden>
-    <div class="modal" id="ownerEditModalBox" role="dialog" aria-modal="true" aria-label="Edit Resource" style="max-width:540px;background:#0d1117;border:1px solid rgba(255,255,255,0.1);padding:24px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
-        <h3 style="font-size:1.15rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;">
-          <span>⚙️</span> Edit Resource Post
-        </h3>
-        <button type="button" class="close-x" id="ownerEditModalClose" aria-label="Close modal"></button>
-      </div>
-      <form id="ownerEditModalForm" style="display:flex;flex-direction:column;gap:12px;">
-        <input type="hidden" id="oemId">
-        <div>
-          <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Version</label>
-          <input type="text" class="input" id="oemVersion" placeholder="e.g. 4.0.2" style="width:100%;box-sizing:border-box;">
-        </div>
-        <div>
-          <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Resource Title</label>
-          <input type="text" class="input" id="oemTitle" required style="width:100%;box-sizing:border-box;">
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div>
-            <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Approx Size</label>
-            <input type="text" class="input" id="oemSize" placeholder="e.g. 4.88MB" style="width:100%;box-sizing:border-box;">
-          </div>
-          <div>
-            <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Category</label>
-            <input type="text" class="input" id="oemCategory" placeholder="e.g. Adobe After Effects" style="width:100%;box-sizing:border-box;">
-          </div>
-        </div>
-        <div>
-          <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Download URL</label>
-          <input type="url" class="input" id="oemDownloadUrl" required style="width:100%;box-sizing:border-box;">
-        </div>
-        <div style="border:1px solid rgba(56,189,248,0.25);border-radius:10px;padding:12px;background:rgba(56,189,248,0.06);display:grid;gap:10px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;">
-            <div>
-              <strong style="display:block;font-size:0.78rem;color:#7dd3fc;">Alternative download links</strong>
-              <div id="oemExistingLinks" style="font-size:0.7rem;color:var(--dim);margin-top:2px;">No mirrors on this listing yet.</div>
-            </div>
-            <button type="button" id="oemAddAltLink" class="btn btn-ghost btn-sm" style="border-color:rgba(56,189,248,0.4);color:#7dd3fc;">+ Add more download links</button>
-          </div>
-          <div id="oemAltLinks" style="display:grid;gap:8px;"></div>
-          <div style="font-size:0.68rem;color:var(--dim);">Fill these in to replace the listing's mirrors. Leave empty to keep them exactly as they are.</div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-          <div>
-            <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Archive Password (Optional)</label>
-            <input type="text" class="input" id="oemPassword" placeholder="e.g. Kyro" style="width:100%;box-sizing:border-box;">
-          </div>
-          <div>
-            <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Banner Image URL</label>
-            <input type="url" class="input" id="oemImageUrl" placeholder="https://..." style="width:100%;box-sizing:border-box;">
-          </div>
-        </div>
-
-        <!-- Banner picture: paste, drop or pick a file — same flow as the upload form -->
-        <div>
-          <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Banner Picture (Drag &amp; Drop, Select from PC, or Paste)</label>
-          <div id="oemImageDrop" style="border:2px dashed rgba(255,255,255,0.15);border-radius:10px;padding:14px;text-align:center;background:rgba(255,255,255,0.02);cursor:pointer;transition:border-color 0.2s;">
-            <input type="file" id="oemImageFile" accept="image/*" style="display:none;">
-            <div id="oemImageDropText" style="display:flex;flex-direction:column;align-items:center;gap:4px;color:#cbd5e1;font-size:0.82rem;">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="opacity:0.7;"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-              <span><strong>Click to choose a picture</strong>, drag &amp; drop, or press <kbd style="background:rgba(255,255,255,0.1);padding:1px 5px;border-radius:4px;font-family:inherit;">Ctrl+V</kbd></span>
-            </div>
-            <img id="oemImagePreview" src="" alt="Banner preview" style="display:none;margin:0 auto;max-height:120px;border-radius:8px;border:1px solid rgba(255,255,255,0.2);">
-          </div>
-          <div style="font-size:0.72rem;color:var(--dim);margin-top:4px;" id="oemImageStatus">Pasting or picking a picture uploads it and fills the URL above.</div>
-        </div>
-
-        <div>
-          <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Description / Effects / Notes</label>
-          <textarea class="input" id="oemDetails" rows="4" style="width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;line-height:1.4;"></textarea>
-        </div>
-        <!-- Countdown Adjust Controls -->
-        <div style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px;">
-          <label style="font-size:0.75rem;color:#38bdf8;display:block;margin-bottom:4px;font-weight:600;">⏳ Release Countdown (Increase/Decrease Target Time)</label>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <input type="datetime-local" class="input" id="oemReleaseAt" style="flex:1;box-sizing:border-box;">
-            <button type="button" class="btn btn-ghost btn-sm" id="oemClearCountdown" title="Remove countdown and release immediately">Clear</button>
-          </div>
-          <div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-ghost btn-sm" data-oem-adjust="-3600" style="padding:2px 6px;font-size:0.75rem;">-1 Hour</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-oem-adjust="3600" style="padding:2px 6px;font-size:0.75rem;">+1 Hour</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-oem-adjust="-86400" style="padding:2px 6px;font-size:0.75rem;">-1 Day</button>
-            <button type="button" class="btn btn-ghost btn-sm" data-oem-adjust="86400" style="padding:2px 6px;font-size:0.75rem;">+1 Day</button>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
-          <button type="button" class="btn btn-ghost" id="oemCancelBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="oemSaveBtn">Save &amp; Update Live Post</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ============ Post Update Modal ============ -->
-  <div class="overlay" id="postUpdateModalOverlay" hidden>
-    <div class="modal" role="dialog" aria-modal="true" aria-label="Post Update" style="max-width:460px;background:#0d1117;border:1px solid rgba(255,255,255,0.1);padding:24px;border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h3 style="font-size:1.1rem;font-weight:700;color:#fff;display:flex;align-items:center;gap:8px;">
-          <span>🚀</span> Post Update
-        </h3>
-        <button type="button" class="close-x" id="postUpdateModalClose" aria-label="Close modal"></button>
-      </div>
-      <p id="pumSummary" style="font-size:0.82rem;line-height:1.55;color:var(--muted);margin:0 0 16px;"></p>
-      <form id="postUpdateForm" style="display:flex;flex-direction:column;gap:12px;">
-        <input type="hidden" id="pumId">
-        <label style="display:flex;align-items:center;gap:9px;font-size:0.84rem;color:#e5e7eb;cursor:pointer;">
-          <input type="checkbox" id="pumVersionToggle" style="accent-color:#38bdf8;width:16px;height:16px;">
-          <span>Announce a new version</span>
-        </label>
-        <div id="pumVersionRow" hidden>
-          <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">New version</label>
-          <input type="text" class="input" id="pumVersion" maxlength="40" placeholder="e.g. 4.1.0" style="width:100%;box-sizing:border-box;">
-        </div>
-        <div>
-          <label style="font-size:0.75rem;color:var(--dim);display:block;margin-bottom:4px;font-weight:600;">Note (optional)</label>
-          <textarea class="input" id="pumNote" rows="2" maxlength="280" placeholder="What changed?" style="width:100%;box-sizing:border-box;resize:vertical;font-family:inherit;line-height:1.4;"></textarea>
-        </div>
-        <p id="pumError" role="alert" style="display:none;margin:0;color:#ff6b6b;font-size:0.8rem;"></p>
-        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px;">
-          <button type="button" class="btn btn-ghost" id="pumCancel">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="pumSubmit">Post Update</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Toast stack (downloads, access notices) -->
-  <div class="toasts" id="toasts" aria-live="polite"></div>
-
-  <!-- Modular scripts: data → preview engine → app wiring -->
-  <script defer src="/js/data.js?v=f2d69c44"></script>
-  <script defer src="/js/preview.js?v=53c30c30"></script>
-  <script defer src="/js/app.js?v=e81c9de6"></script>
-  <script defer src="/js/applications.js?v=195770b9"></script>
+  <script src="/js/download.js" defer></script>
 </body>
 </html>

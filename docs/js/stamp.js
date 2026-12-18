@@ -1,1 +1,0 @@
-(function(){const e=t=>String(t).padStart(2,"0"),o=document.getElementById("siteUpdated"),n=()=>{const t=new Date;o.textContent=t.getFullYear()+"-"+e(t.getMonth()+1)+"-"+e(t.getDate())+" "+e(t.getHours())+":"+e(t.getMinutes())+":"+e(t.getSeconds())};n(),setInterval(n,1e3)})();

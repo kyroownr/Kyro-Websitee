@@ -1,60 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self' https:; connect-src 'self' https://kyro-auth.kyro-ownr.workers.dev https://discord.com; base-uri 'self'; form-action 'self'; frame-src 'none'; frame-ancestors 'none'; object-src 'none'; manifest-src 'self'">
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Page Not Found — Kyro</title>
-  <meta name="description" content="This page isn’t in the Kyro Vault. Return to browse free tools and resources for editors." />
-  <meta name="robots" content="noindex, follow" />
-  <meta name="theme-color" content="#08090d" />
+  <title>Page not found — Kyro website is taken down</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#090a0d" />
   <link rel="icon" type="image/png" href="/assets/kyro-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="preconnect" href="https://kyro-auth.kyro-ownr.workers.dev" crossorigin />
-  <link rel="dns-prefetch" href="https://discord.com" />
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="all" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/css/styles.css?v=08a7ce2e" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      background: radial-gradient(760px 420px at 50% -12%, rgba(255,255,255,0.07), transparent 72%), #090a0d;
+      color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Plus Jakarta Sans", system-ui, sans-serif;
+      line-height: 1.6; padding: 24px;
+    }
+    main { max-width: 480px; text-align: center; }
+    img { width: 58px; height: 58px; border-radius: 15px; display: block; margin: 0 auto 18px; }
+    .eyebrow { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: 0.62rem; letter-spacing: 0.16em; text-transform: uppercase; color: #c7c8cc; margin: 0 0 10px; }
+    h1 { margin: 0 0 12px; font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.05; letter-spacing: -0.035em; background: linear-gradient(180deg, #fff 0%, #a1a2a8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p { margin: 0 0 20px; color: #9a9ca5; font-size: 0.95rem; }
+    p b { color: #f5f5f7; font-weight: 600; }
+    a.btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 46px; padding: 10px 22px; border-radius: 980px;
+      border: 1px solid rgba(255,255,255,0.24); background: linear-gradient(180deg, #fff, #d4d6db);
+      color: #0a0b0d; font-size: 0.86rem; font-weight: 600; text-decoration: none;
+    }
+    a.btn:hover { box-shadow: 0 10px 26px rgba(255,255,255,0.16); }
+    .foot { margin-top: 26px; font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: #7a7c87; }
+  </style>
 </head>
 <body>
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="nav-logo" href="/" aria-label="Kyro — home">
-        <img class="nav-logo-mark" src="/assets/kyro-icon.png" alt="" width="26" height="26" />
-        <span class="nav-logo-text">Kyro</span>
-      </a>
-      <nav class="nav-right" aria-label="Site">
-        <a class="nav-link" href="/guide">Guide</a>
-        <a class="nav-link" href="/about">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="shell not-found">
-    <p class="section-label">Page not found</p>
-    <h1 class="page-title">404</h1>
-    <p class="page-lede">This page isn’t in the vault.<br />The link may be old, or the address may have changed.</p>
-    <a class="btn btn-primary" href="/">Back to the Vault</a>
+  <main>
+    <img src="/assets/kyro-icon.png" alt="Kyro" width="58" height="58" />
+    <p class="eyebrow">The Kyro website is taken down</p>
+    <h1>This page is gone.</h1>
+    <p>This website no longer works. <b>Only the Kyro app is functional now</b> — download it for Windows, Android or macOS and use everything from there.</p>
+    <a class="btn" href="/#download">Download the Kyro app</a>
+    <p class="foot">Kyro · use the app</p>
   </main>
-
-  <footer class="site-footer">
-    <div class="shell">
-      <div class="footer-main">
-        <span class="brand-word mono">KYRO <span class="brand-heart" aria-hidden="true">&lt;3</span></span>
-        <div class="footer-links">
-          <a href="/">Vault</a>
-          <a href="/about">About</a>
-          <a href="/contribute">Contribute</a>
-          <a href="/policy">Policy</a>
-        </div>
-      </div>
-      <div class="footer-meta mono">
-        <p>© 2026, Est. Nov 2026 · Kyro</p>
-        <p>kyro.new.tg</p>
-      </div>
-    </div>
-  </footer>
 </body>
 </html>
