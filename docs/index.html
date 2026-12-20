@@ -177,13 +177,46 @@
       font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
     }
     .pill:hover { color: var(--white); border-color: rgba(255, 255, 255, 0.28); }
+
+    .nav-links { display: flex; align-items: center; gap: 16px; }
+    .btn { cursor: pointer; font-family: inherit; }
+
+    .field { display: grid; gap: 6px; margin-bottom: 14px; }
+    .field label, .field legend { font-size: 0.78rem; color: var(--silver); font-weight: 600; }
+    .field .opt { color: var(--dim); font-weight: 400; }
+    .field input[type="text"], .field textarea {
+      width: 100%; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--line); background: rgba(0, 0, 0, 0.35);
+      color: var(--white); font: inherit; font-size: 0.9rem; outline: none;
+      resize: vertical; min-height: 44px;
+    }
+    .field textarea { min-height: 92px; }
+    .field input[type="text"]:focus, .field textarea:focus {
+      border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
+    }
+    .rating-field { border: 0; padding: 0; margin: 0 0 14px; }
+    .rating-field legend { padding: 0; margin-bottom: 6px; }
+    .stars { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; }
+    .stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+    .stars label {
+      cursor: pointer; font-size: 1.7rem; line-height: 1; color: #4a4c55;
+      transition: color 0.15s var(--ease), transform 0.15s var(--ease); user-select: none;
+    }
+    .stars input:checked ~ label { color: #f5c542; }
+    .stars label:hover { transform: scale(1.12); }
+    .stars input:focus-visible + label { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+    .note.ok { color: #30d158; }
+    .note.bad { color: #ff453a; }
   </style>
 </head>
 <body>
   <main class="wrap">
     <nav class="nav">
       <a class="nav-logo" href="/"><img src="/assets/kyro-icon.png" alt="" width="26" height="26" />Kyro</a>
-      <a class="nav-back nav-link" href="#download">Download the app ↓</a>
+      <div class="nav-links">
+        <a class="nav-link" href="#feedback">Leave feedback</a>
+        <a class="nav-back nav-link" href="#download">Download the app ↓</a>
+      </div>
     </nav>
 
     <img class="mark" src="/assets/kyro-icon.png" alt="Kyro" width="58" height="58" />
@@ -193,6 +226,40 @@
 
     <section class="card notice" aria-label="Notice">
       <p><b>Use the app instead.</b> The vault, every download link and every install guide now live inside the Kyro app. Pick your platform below, install it once, and the app keeps itself updated.</p>
+    </section>
+
+    <section class="card" id="feedback" aria-labelledby="feedbackTitle">
+      <p class="card-label"><span class="dot" aria-hidden="true"></span>Feedback · sends to #feedback</p>
+      <h2 id="feedbackTitle">Leave feedback for Kyro.</h2>
+      <p class="note" style="margin:0 0 16px">Tell us what is working, what is broken, or what you want next. Your message goes straight to the team's <b>#feedback</b> channel.</p>
+      <form id="feedbackForm" novalidate>
+        <div class="field">
+          <label for="fbName">Name <span class="opt">(optional)</span></label>
+          <input id="fbName" name="name" type="text" maxlength="60" autocomplete="nickname" placeholder="Discord or Telegram username" />
+        </div>
+        <fieldset class="field rating-field">
+          <legend>Rating</legend>
+          <div class="stars" role="radiogroup" aria-label="Rating out of 5">
+            <input type="radio" name="rating" id="fbStar5" value="5" checked /><label for="fbStar5" title="5 stars">★</label>
+            <input type="radio" name="rating" id="fbStar4" value="4" /><label for="fbStar4" title="4 stars">★</label>
+            <input type="radio" name="rating" id="fbStar3" value="3" /><label for="fbStar3" title="3 stars">★</label>
+            <input type="radio" name="rating" id="fbStar2" value="2" /><label for="fbStar2" title="2 stars">★</label>
+            <input type="radio" name="rating" id="fbStar1" value="1" /><label for="fbStar1" title="1 star">★</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="fbText">Your feedback</label>
+          <textarea id="fbText" name="feedback" rows="4" maxlength="1000" required placeholder="What should we know?"></textarea>
+        </div>
+        <div class="field">
+          <label for="fbImprove">Improvements you want <span class="opt">(optional)</span></label>
+          <textarea id="fbImprove" name="improvements" rows="2" maxlength="1000" placeholder="Anything specific?"></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" id="fbSubmit">Send feedback</button>
+        </div>
+        <p class="note" id="fbStatus" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <section class="card" id="download" aria-labelledby="downloadTitle">
@@ -320,5 +387,6 @@
     <p class="foot">Kyro · the website is taken down · use the app</p>
   </main>
   <script src="/js/download.js" defer></script>
+  <script src="/js/feedback.js" defer></script>
 </body>
 </html>
