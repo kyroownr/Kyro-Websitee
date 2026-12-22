@@ -10,6 +10,7 @@ permissions:
 jobs:
   upload:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - name: Fetch and upload Mac zips
         env:
@@ -25,15 +26,40 @@ jobs:
               echo "skip $name (already uploaded)"
               return 0
             fi
-            for attempt in $(seq 1 40); do
-              local have=0
-              if [ -f "$dest" ]; then have=$(stat -c%s "$dest"); fi
-              echo "download $name attempt $attempt local=$have expected=$expected"
-              if [ "$have" -ge "$expected" ]; then break; fi
-              curl -sS --fail --location --continue-at - --max-time 300 --output "$dest" "$BASE_URL/$name" || true
-              sleep 3
+            local chunks=4
+            local chunk=$(( (expected + chunks - 1) / chunks ))
+            local pids=()
+            for i in 0 1 2 3; do
+              local start=$(( i * chunk ))
+              local end=$(( (i + 1) * chunk - 1 ))
+              if [ "$end" -ge "$expected" ]; then end=$(( expected - 1 )); fi
+              if [ "$start" -ge "$expected" ]; then continue; fi
+              local part="$dest.part$i"
+              rm -f "$part"
+              local want=$(( end - start + 1 ))
+              (
+                for attempt in $(seq 1 150); do
+                  local have=0
+                  if [ -f "$part" ]; then have=$(stat -c%s "$part"); fi
+                  if [ "$have" -ge "$want" ]; then echo "chunk $i of $name complete"; exit 0; fi
+                  local from=$(( start + have ))
+                  if [ "$from" -gt "$end" ]; then exit 0; fi
+                  curl -sS --http1.1 --fail --location --max-time 300 --range "$from-$end" -o - "$BASE_URL/$name" >> "$part" || true
+                  sleep 5
+                done
+                echo "chunk $i of $name failed"
+                exit 1
+              ) &
+              pids+=($!)
             done
-            local final=$(stat -c%s "$dest" 2>/dev/null || echo 0)
+            local failed=0
+            for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+            if [ "$failed" -ne 0 ]; then echo "one or more chunks failed for $name"; exit 1; fi
+            : > "$dest"
+            for i in 0 1 2 3; do
+              if [ -f "$dest.part$i" ]; then cat "$dest.part$i" >> "$dest"; fi
+            done
+            local final=$(stat -c%s "$dest")
             echo "final size $name: $final (expected $expected)"
             test "$final" -eq "$expected"
             gh release upload app-v2.0.6 "$dest" --repo "$GITHUB_REPOSITORY" --clobber
