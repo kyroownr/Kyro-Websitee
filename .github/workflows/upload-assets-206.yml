@@ -1,0 +1,42 @@
+name: Upload 2.0.6 Mac assets
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: Base URL serving the release assets
+        required: true
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and upload Mac zips
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_URL: ${{ inputs.base_url }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/assets"
+          upload_one() {
+            local name="$1" expected="$2"
+            local dest="$RUNNER_TEMP/assets/$name"
+            if gh release view app-v2.0.6 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx "$name"; then
+              echo "skip $name (already uploaded)"
+              return 0
+            fi
+            for attempt in $(seq 1 40); do
+              local have=0
+              if [ -f "$dest" ]; then have=$(stat -c%s "$dest"); fi
+              echo "download $name attempt $attempt local=$have expected=$expected"
+              if [ "$have" -ge "$expected" ]; then break; fi
+              curl -sS --fail --location --continue-at - --max-time 300 --output "$dest" "$BASE_URL/$name" || true
+              sleep 3
+            done
+            local final=$(stat -c%s "$dest" 2>/dev/null || echo 0)
+            echo "final size $name: $final (expected $expected)"
+            test "$final" -eq "$expected"
+            gh release upload app-v2.0.6 "$dest" --repo "$GITHUB_REPOSITORY" --clobber
+          }
+          upload_one Kyro-mac-arm64.zip 154082362
+          upload_one Kyro-mac-x64.zip 171037090
