@@ -10,7 +10,7 @@ permissions:
 jobs:
   upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 180
     steps:
       - name: Fetch and upload Mac zips
         env:
@@ -19,50 +19,58 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/assets"
+          asset_names() {
+            gh release view app-v2.0.6 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name'
+          }
           upload_one() {
-            local name="$1" expected="$2"
-            local dest="$RUNNER_TEMP/assets/$name"
-            if gh release view app-v2.0.6 --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx "$name"; then
+            local name="$1" expected="$2" chunks="$3"
+            if asset_names | grep -qx "$name"; then
               echo "skip $name (already uploaded)"
               return 0
             fi
-            local chunks=4
             local chunk=$(( (expected + chunks - 1) / chunks ))
-            local pids=()
-            for i in 0 1 2 3; do
+            for i in $(seq 0 $((chunks - 1))); do
+              local part_asset="${name}.part$i"
+              if asset_names | grep -qx "$part_asset"; then
+                echo "skip $part_asset (already uploaded)"
+                continue
+              fi
               local start=$(( i * chunk ))
               local end=$(( (i + 1) * chunk - 1 ))
               if [ "$end" -ge "$expected" ]; then end=$(( expected - 1 )); fi
-              if [ "$start" -ge "$expected" ]; then continue; fi
-              local part="$dest.part$i"
-              rm -f "$part"
               local want=$(( end - start + 1 ))
-              (
-                for attempt in $(seq 1 150); do
-                  local have=0
-                  if [ -f "$part" ]; then have=$(stat -c%s "$part"); fi
-                  if [ "$have" -ge "$want" ]; then echo "chunk $i of $name complete"; exit 0; fi
-                  local from=$(( start + have ))
-                  if [ "$from" -gt "$end" ]; then exit 0; fi
-                  curl -sS --http1.1 --fail --location --max-time 300 --range "$from-$end" -o - "$BASE_URL/$name" >> "$part" || true
-                  sleep 5
-                done
-                echo "chunk $i of $name failed"
-                exit 1
-              ) &
-              pids+=($!)
+              local dest="$RUNNER_TEMP/assets/$part_asset"
+              rm -f "$dest"
+              for attempt in $(seq 1 100); do
+                local have=0
+                if [ -f "$dest" ]; then have=$(stat -c%s "$dest"); fi
+                if [ "$have" -ge "$want" ]; then break; fi
+                local from=$(( start + have ))
+                if [ "$from" -gt "$end" ]; then break; fi
+                echo "$part_asset attempt $attempt local=$have want=$want"
+                curl -sS --http1.1 --fail --location --max-time 240 --range "$from-$end" -o - "$BASE_URL/$name" >> "$dest" || true
+                sleep 4
+              done
+              local got=$(stat -c%s "$dest" 2>/dev/null || echo 0)
+              echo "$part_asset got $got want $want"
+              test "$got" -eq "$want"
+              gh release upload app-v2.0.6 "$dest" --repo "$GITHUB_REPOSITORY" --clobber
             done
-            local failed=0
-            for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
-            if [ "$failed" -ne 0 ]; then echo "one or more chunks failed for $name"; exit 1; fi
-            : > "$dest"
-            for i in 0 1 2 3; do
-              if [ -f "$dest.part$i" ]; then cat "$dest.part$i" >> "$dest"; fi
+            mkdir -p "$RUNNER_TEMP/parts"
+            echo "assembling $name from $chunks parts"
+            for i in $(seq 0 $((chunks - 1))); do
+              gh release download app-v2.0.6 --repo "$GITHUB_REPOSITORY" --pattern "${name}.part$i" --dir "$RUNNER_TEMP/parts" --clobber
             done
-            local final=$(stat -c%s "$dest")
+            local out="$RUNNER_TEMP/assets/$name"
+            : > "$out"
+            for i in $(seq 0 $((chunks - 1))); do cat "$RUNNER_TEMP/parts/${name}.part$i" >> "$out"; done
+            local final=$(stat -c%s "$out")
             echo "final size $name: $final (expected $expected)"
             test "$final" -eq "$expected"
-            gh release upload app-v2.0.6 "$dest" --repo "$GITHUB_REPOSITORY" --clobber
+            gh release upload app-v2.0.6 "$out" --repo "$GITHUB_REPOSITORY" --clobber
+            for i in $(seq 0 $((chunks - 1))); do
+              gh release delete-asset app-v2.0.6 "${name}.part$i" --repo "$GITHUB_REPOSITORY" --yes || true
+            done
           }
-          upload_one Kyro-mac-arm64.zip 154082362
-          upload_one Kyro-mac-x64.zip 171037090
+          upload_one Kyro-mac-arm64.zip 154082362 4
+          upload_one Kyro-mac-x64.zip 171037090 8
