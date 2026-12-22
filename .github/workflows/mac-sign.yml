@@ -41,7 +41,7 @@ jobs:
   sign:
     # Only app releases carry the zips; the site releases do not.
     if: startsWith(github.event.release.tag_name || inputs.tag, 'app-v')
-    runs-on: macos-latest
+    runs-on: macos-14
     timeout-minutes: 40
     env:
       TAG: ${{ github.event.release.tag_name || inputs.tag }}
